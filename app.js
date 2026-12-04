@@ -1,3 +1,13 @@
+const CAT_META = {
+  Мечети: { color: "#0d3b2e" },
+  "Халяль еда": { color: "#d9822b" },
+  Супермаркеты: { color: "#2f6fd0" },
+};
+
+function hasCoords(p) {
+  return typeof p.lat === "number" && typeof p.lng === "number";
+}
+
 const appContent = document.getElementById("appContent");
 const placesList = document.getElementById("placesList");
 const searchInput = document.getElementById("searchInput");
@@ -44,7 +54,7 @@ function getFilteredPlaces() {
     filtered = filtered.filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query),
+        p.address.toLowerCase().includes(query)
     );
   }
   return filtered;
@@ -61,9 +71,7 @@ document.querySelectorAll("#homeFilters .filter-btn").forEach((btn) => {
     currentFilter = e.currentTarget.dataset.filter;
     document
       .querySelectorAll("#homeFilters .filter-btn")
-      .forEach((b) =>
-        b.classList.toggle("active", b.dataset.filter === currentFilter),
-      );
+      .forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
     updateView();
   });
 });
@@ -82,7 +90,7 @@ searchInput.addEventListener("input", (e) => {
     .filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query),
+        p.address.toLowerCase().includes(query)
     )
     .slice(0, 5);
 
@@ -94,7 +102,7 @@ searchInput.addEventListener("input", (e) => {
             <h4>${place.name}</h4>
             <p>${place.address}</p>
           </div>
-        `,
+        `
       )
       .join("");
     searchDropdown.classList.add("active");
@@ -131,7 +139,103 @@ window.switchTab = function (tabName) {
   if (tabName === "favorites") navItems[2].classList.add("active");
   if (tabName === "profile") navItems[3].classList.add("active");
 
+  if (tabName === "map" && typeof map !== "undefined") {
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+  }
+  if (tabName === "home" && typeof homeMap !== "undefined") {
+    setTimeout(() => {
+      homeMap.invalidateSize();
+    }, 100);
+  }
   appContent.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+let map, homeMap;
+let markersLayer, homeMarkersLayer;
+let activeMapPlaceId = null;
+
+function pinGlyph(category, color, stroke) {
+  const common = `fill="none" stroke="${color}" stroke-width="${stroke || 1.8}" stroke-linecap="round" stroke-linejoin="round"`;
+  let inner;
+  if (category === "Мечети") {
+    inner = `<path d="M5 20v-6a7 7 0 0 1 14 0v6z" ${common}/><path d="M12 4v3M3 20h18" ${common}/>`;
+  } else if (category === "Халяль еда") {
+    inner = `<path d="M7 3v6a2.5 2.5 0 0 0 5 0V3M9.5 3v18" ${common}/><path d="M17 21V3c-2.2 1.6-3.2 4-3.2 7H17" ${common}/>`;
+  } else if (category === "Супермаркеты") {
+    inner = `<path d="M5 8h14l-1 12H6z" ${common}/><path d="M9 8V7a3 3 0 0 1 6 0v1" ${common}/>`;
+  } else {
+    inner = `<path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12l-5.5-2L10 8.5z" ${common}/>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%">${inner}</svg>`;
+}
+
+function createMarkerIcon(place) {
+  const color = (CAT_META[place.category] || {}).color || "#0d3b2e";
+  const html = `<div class="pin-marker">
+    <svg width="36" height="44" viewBox="0 0 36 44">
+      <path d="M18 42C18 42 33 28 33 17.5 33 8.9 26.3 2.5 18 2.5S3 8.9 3 17.5C3 28 18 42 18 42z" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>
+      <g transform="translate(10.2 9.7) scale(0.65)">${pinGlyph(place.category, "#ffffff", 2.2).replace('width="100%" height="100%"', 'width="24" height="24"')}</g>
+    </svg>
+  </div>`;
+  return L.divIcon({
+    html,
+    className: "",
+    iconSize:,
+    iconAnchor:,
+  });
+}
+
+function selectMapPlace(place) {
+  activeMapPlaceId = place.id;
+  document.getElementById("mapCardTitle").textContent = place.name;
+  document.getElementById("mapCardAddress").textContent = place.address;
+  document.getElementById("mapBottomCard").style.display = "block";
+  map.flyTo([place.lat, place.lng], 14, { duration: 0.5 });
+}
+
+function initMaps() {
+  if (typeof map !== "undefined" && map) return;
+  map = L.map("map", { zoomControl: false }).setView([55.7558, 37.6173], 11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "",
+    maxZoom: 19,
+  }).addTo(map);
+  markersLayer = L.layerGroup().addTo(map);
+
+  homeMap = L.map("homeMap", {
+    zoomControl: false,
+    attributionControl: false,
+    dragging: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+  }).setView([55.7558, 37.6173], 11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "",
+    maxZoom: 19,
+  }).addTo(homeMap);
+  homeMarkersLayer = L.layerGroup().addTo(homeMap);
+
+  placesData.filter(hasCoords).forEach((place) => {
+    const marker = L.marker([place.lat, place.lng], {
+      icon: createMarkerIcon(place),
+    }).addTo(markersLayer);
+    marker.on("click", () => selectMapPlace(place));
+
+    L.marker([place.lat, place.lng], {
+      icon: createMarkerIcon(place),
+    }).addTo(homeMarkersLayer);
+  });
+}
+
+window.closeMapCard = function () {
+  document.getElementById("mapBottomCard").style.display = "none";
+  activeMapPlaceId = null;
+};
+
+window.openPlaceFromMap = function () {
+  if (activeMapPlaceId) openPlaceDetails(activeMapPlaceId);
 };
 
 window.openPlaceDetails = function (id) {
@@ -176,4 +280,5 @@ window.closeModal = function (e) {
 
 document.addEventListener("DOMContentLoaded", () => {
   updateView();
+  setTimeout(initMaps, 100);
 });

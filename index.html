@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Muslim Moscow — городской гид</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,6 +31,11 @@
           <div class="search-dropdown" id="searchDropdown"></div>
         </div>
 
+        <div class="map-preview-container" onclick="switchTab('map')">
+          <div id="homeMap"></div>
+          <div class="map-overlay-label">Посмотреть все места на карте</div>
+        </div>
+
         <div class="map-filters" id="homeFilters">
           <button class="filter-btn active" data-filter="Все">Все</button>
           <button class="filter-btn" data-filter="Мечети">Мечети</button>
@@ -46,9 +52,12 @@
       </section>
 
       <section class="tab-content" id="tab-map">
-        <div class="empty-state">
-          <h3>Карта Москвы</h3>
-          <p>Интерактивная карта находится в разработке.</p>
+        <div id="map"></div>
+        <div class="map-bottom-card" id="mapBottomCard">
+          <button class="close-card" onclick="closeMapCard()">×</button>
+          <h4 id="mapCardTitle"></h4>
+          <p id="mapCardAddress"></p>
+          <button onclick="openPlaceFromMap()">Подробнее</button>
         </div>
       </section>
 
@@ -116,6 +125,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com"></script>
   <script src="places.js"></script>
   <script src="app.js"></script>
 </body>

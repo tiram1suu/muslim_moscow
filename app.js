@@ -16,6 +16,7 @@ const placeModal = document.getElementById("placeModal");
 
 let currentFilter = "Все";
 let currentSearch = "";
+let currentMapFilter = "Все";
 
 function renderPlaces(placesArray, container) {
   container.innerHTML = "";
@@ -66,15 +67,22 @@ function updateView() {
   renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList);
 }
 
+function syncFilterButtons(filter) {
+  document
+    .querySelectorAll(
+      "#homeFilters .filter-btn, #mapOverlayFilters .filter-btn",
+    )
+    .forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
+}
+
 document.querySelectorAll("#homeFilters .filter-btn").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     currentFilter = e.currentTarget.dataset.filter;
-    document
-      .querySelectorAll("#homeFilters .filter-btn")
-      .forEach((b) =>
-        b.classList.toggle("active", b.dataset.filter === currentFilter),
-      );
+    currentMapFilter = currentFilter;
+    syncFilterButtons(currentFilter);
     updateView();
+    updateMapMarkers();
+    updateHomeMapMarkers();
   });
 });
 
@@ -219,16 +227,56 @@ function initMaps() {
   }).addTo(homeMap);
   homeMarkersLayer = L.layerGroup().addTo(homeMap);
 
-  placesData.filter(hasCoords).forEach((place) => {
+  updateMapMarkers();
+  updateHomeMapMarkers();
+
+  document.querySelectorAll("#mapOverlayFilters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      currentMapFilter = e.currentTarget.dataset.filter;
+      currentFilter = currentMapFilter;
+      syncFilterButtons(currentMapFilter);
+      updateMapMarkers();
+      updateHomeMapMarkers();
+      updateView();
+      closeMapCard();
+    });
+  });
+}
+
+function updateMapMarkers() {
+  if (!markersLayer) return;
+  markersLayer.clearLayers();
+
+  const filtered =
+    currentMapFilter === "Все"
+      ? placesData
+      : placesData.filter((p) => p.category === currentMapFilter);
+
+  filtered.filter(hasCoords).forEach((place) => {
     const marker = L.marker([place.lat, place.lng], {
       icon: createMarkerIcon(place),
     }).addTo(markersLayer);
     marker.on("click", () => selectMapPlace(place));
-
-    L.marker([place.lat, place.lng], {
-      icon: createMarkerIcon(place),
-    }).addTo(homeMarkersLayer);
   });
+}
+
+function updateHomeMapMarkers() {
+  if (!homeMarkersLayer) return;
+  homeMarkersLayer.clearLayers();
+
+  const filtered =
+    currentFilter === "Все"
+      ? placesData
+      : placesData.filter((p) => p.category === currentFilter);
+
+  filtered
+    .filter(hasCoords)
+    .slice(0, 30)
+    .forEach((place) => {
+      L.marker([place.lat, place.lng], { icon: createMarkerIcon(place) }).addTo(
+        homeMarkersLayer,
+      );
+    });
 }
 
 window.closeMapCard = function () {

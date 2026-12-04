@@ -747,3 +747,30 @@ color: #0d3b2e;
 .leaflet-control-attribution {
     display: none !important;
 }
+
+
+.map-overlay-filters {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    padding: 0 20px;
+    overflow-x: auto;
+    z-index: 10;
+    pointer-events: none;
+    scrollbar-width: none;
+}
+
+.map-overlay-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.map-overlay-filters .filter-btn {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: none;
+}

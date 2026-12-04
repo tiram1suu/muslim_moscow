@@ -54,7 +54,7 @@ function getFilteredPlaces() {
     filtered = filtered.filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query)
+        p.address.toLowerCase().includes(query),
     );
   }
   return filtered;
@@ -71,7 +71,9 @@ document.querySelectorAll("#homeFilters .filter-btn").forEach((btn) => {
     currentFilter = e.currentTarget.dataset.filter;
     document
       .querySelectorAll("#homeFilters .filter-btn")
-      .forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
+      .forEach((b) =>
+        b.classList.toggle("active", b.dataset.filter === currentFilter),
+      );
     updateView();
   });
 });
@@ -90,7 +92,7 @@ searchInput.addEventListener("input", (e) => {
     .filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query)
+        p.address.toLowerCase().includes(query),
     )
     .slice(0, 5);
 
@@ -102,7 +104,7 @@ searchInput.addEventListener("input", (e) => {
             <h4>${place.name}</h4>
             <p>${place.address}</p>
           </div>
-        `
+        `,
       )
       .join("");
     searchDropdown.classList.add("active");
@@ -182,8 +184,8 @@ function createMarkerIcon(place) {
   return L.divIcon({
     html,
     className: "",
-    iconSize:,
-    iconAnchor:,
+    iconSize: [36, 44],
+    iconAnchor: [18, 42],
   });
 }
 

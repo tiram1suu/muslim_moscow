@@ -979,3 +979,39 @@ color: #0d3b2e;
         opacity: 1;
     }
 }
+.daily-benefits {
+    margin: 0 20px 24px;
+    background: #f4f6f8;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #e3e8ef;
+}
+
+.benefit-item {
+    text-align: center;
+    flex: 1;
+}
+
+.benefit-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #65758b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.benefit-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0d3b2e;
+    margin-top: 4px;
+    letter-spacing: -0.2px;
+}
+
+.benefit-sub {
+    font-size: 12px;
+    color: #65758b;
+    margin-top: 2px;
+}

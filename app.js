@@ -474,9 +474,167 @@ window.closeModal = function (e) {
   }
 };
 
+let userLocation = { lat: 55.7558, lng: 37.6173 };
+let userLocationReal = false;
+let currentLiveData = {
+  prayerName: "",
+  prayerTime: "",
+  temp: "",
+  weatherDesc: "",
+  mosqueDistance: "",
+  mosqueName: "",
+};
+
+function getLocationAndUpdate() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        userLocation = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        };
+        userLocationReal = true;
+        updateLiveData();
+      },
+      () => {
+        updateLiveData();
+      },
+      { timeout: 5000 },
+    );
+  } else {
+    updateLiveData();
+  }
+}
+
+async function updateLiveData() {
+  let minDistance = Infinity;
+  let nearestMosque = null;
+  if (typeof placesData !== "undefined") {
+    const mosques = placesData.filter((p) => p.category === "Мечети");
+    mosques.forEach((mosque) => {
+      const dist = getDistanceFromLatLonInKm(
+        userLocation.lat,
+        userLocation.lng,
+        mosque.lat,
+        mosque.lng,
+      );
+      if (dist < minDistance) {
+        minDistance = dist;
+        nearestMosque = mosque;
+      }
+    });
+  }
+  if (nearestMosque) {
+    currentLiveData.mosqueDistance = minDistance.toFixed(1) + " км";
+    currentLiveData.mosqueName = nearestMosque.name;
+  } else {
+    currentLiveData.mosqueDistance = "—";
+    currentLiveData.mosqueName = "—";
+  }
+
+  try {
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${userLocation.lat}&longitude=${userLocation.lng}&current_weather=true&timezone=auto`;
+    const weatherRes = await fetch(weatherUrl);
+    if (!weatherRes.ok) throw new Error("Error");
+    const weatherData = await weatherRes.json();
+
+    if (weatherData.current_weather) {
+      const temp = Math.round(weatherData.current_weather.temperature);
+      currentLiveData.temp = temp + "°";
+
+      const code = weatherData.current_weather.weathercode;
+      if (code === 0) currentLiveData.weatherDesc = "ясно";
+      else if (code >= 1 && code <= 3) currentLiveData.weatherDesc = "облачно";
+      else if (code >= 51 && code <= 67) currentLiveData.weatherDesc = "дождь";
+      else if (code >= 71 && code <= 77) currentLiveData.weatherDesc = "снег";
+      else currentLiveData.weatherDesc = "облачно";
+    } else {
+      throw new Error("No data");
+    }
+  } catch (e) {
+    currentLiveData.temp = "—";
+    currentLiveData.weatherDesc = "Ошибка";
+  }
+
+  try {
+    const today = new Date();
+    const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+    const prayerUrl = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${userLocation.lat}&longitude=${userLocation.lng}&method=3`;
+    const prayerRes = await fetch(prayerUrl);
+
+    if (!prayerRes.ok) throw new Error("Error");
+    const prayerData = await prayerRes.json();
+
+    if (prayerData.data && prayerData.data.timings) {
+      const timings = prayerData.data.timings;
+      const now = new Date();
+      const currentTime = now.getHours() * 60 + now.getMinutes();
+
+      const prayerSchedule = [
+        { name: "Фаджр", time: timings.Fajr },
+        { name: "Зухр", time: timings.Dhuhr },
+        { name: "Аср", time: timings.Asr },
+        { name: "Магриб", time: timings.Maghrib },
+        { name: "Иша", time: timings.Isha },
+      ];
+
+      let nextPrayer = prayerSchedule.find((p) => {
+        const [h, m] = p.time.split(":").map(Number);
+        return h * 60 + m > currentTime;
+      });
+
+      if (!nextPrayer) nextPrayer = prayerSchedule[0];
+
+      currentLiveData.prayerName = nextPrayer.name;
+      currentLiveData.prayerTime = nextPrayer.time;
+    } else {
+      throw new Error("No data");
+    }
+  } catch (e) {
+    currentLiveData.prayerName = "—";
+    currentLiveData.prayerTime = "Ошибка";
+  }
+
+  updateLiveDataText();
+}
+
+function updateLiveDataText() {
+  document.getElementById("livePrayerName").textContent =
+    currentLiveData.prayerName || "Загружаем...";
+  document.getElementById("livePrayerTime").textContent =
+    currentLiveData.prayerTime || "...";
+  document.getElementById("liveTemp").textContent =
+    currentLiveData.temp || "Загружаем...";
+  document.getElementById("liveWeatherDesc").textContent =
+    currentLiveData.weatherDesc || "...";
+  document.getElementById("liveMosqueDistance").textContent =
+    currentLiveData.mosqueDistance || "Загружаем...";
+  document.getElementById("liveMosqueName").textContent =
+    currentLiveData.mosqueName || "...";
+}
+
+function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = deg2rad(lat2 - lat1);
+  const dLon = deg2rad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(deg2rad(lat1)) *
+      Math.cos(deg2rad(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+function deg2rad(deg) {
+  return deg * (Math.PI / 180);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   checkUserData();
   updateView();
   updateGenderVisibility();
   setTimeout(initMaps, 100);
+  getLocationAndUpdate();
+  setInterval(updateLiveData, 60000);
 });

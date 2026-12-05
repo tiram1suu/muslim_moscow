@@ -13,7 +13,93 @@ function hasCoords(p) {
   return typeof p.lat === "number" && typeof p.lng === "number";
 }
 
+let userData = {
+  visit: null,
+  gender: null,
+  name: null,
+  startDate: null,
+  checklist: {},
+};
+const CHECKLIST_DAYS = 22;
+
+const onboardingScreen = document.getElementById("onboardingScreen");
 const appContent = document.getElementById("appContent");
+
+function persistUser() {
+  localStorage.setItem("muslim_app_user", JSON.stringify(userData));
+}
+
+function startChecklistClock() {
+  if (!userData.startDate) userData.startDate = Date.now();
+}
+
+function getChecklistDay() {
+  if (!userData.startDate) return null;
+  return Math.floor((Date.now() - userData.startDate) / 86400000) + 1;
+}
+
+function playStep(id) {
+  document
+    .querySelectorAll(".onboarding-step")
+    .forEach((s) => s.classList.remove("active", "shown", "leaving"));
+  const step = document.getElementById(id);
+  step.classList.add("active");
+  setTimeout(() => step.classList.add("shown"), 850);
+}
+
+window.nextOnboardingStep = function (currentId, nextId) {
+  const cur = document.getElementById(currentId);
+  cur.classList.add("leaving");
+  setTimeout(() => playStep(nextId), 260);
+};
+
+window.selectOption = function (btn, type) {
+  const parent = btn.parentElement;
+  if (parent.classList.contains("locked")) return;
+  parent.classList.add("locked");
+  btn.classList.add("selected");
+
+  userData[type] = btn.dataset.value;
+
+  setTimeout(() => {
+    if (type === "visit") {
+      nextOnboardingStep("step-visit", "step-gender");
+    } else if (userData.visit === "first") {
+      startChecklistClock();
+      persistUser();
+      updateGenderVisibility();
+      nextOnboardingStep("step-gender", "step-tip");
+    } else {
+      finishOnboarding();
+    }
+  }, 450);
+};
+
+window.finishOnboarding = function () {
+  if (userData.visit === "first") startChecklistClock();
+  persistUser();
+  onboardingScreen.classList.add("hidden");
+  updateGenderVisibility();
+};
+
+function checkUserData() {
+  const savedData = localStorage.getItem("muslim_app_user");
+  if (savedData) {
+    userData = Object.assign(userData, JSON.parse(savedData));
+    userData.checklist = userData.checklist || {};
+
+    if (userData.visit === "first" && !userData.startDate) {
+      startChecklistClock();
+      persistUser();
+    }
+    onboardingScreen.classList.add("hidden");
+    updateGenderVisibility();
+  } else {
+    onboardingScreen.classList.remove("hidden");
+    playStep("step-welcome");
+  }
+}
+
 const placesList = document.getElementById("placesList");
 const searchInput = document.getElementById("searchInput");
 const searchDropdown = document.getElementById("searchDropdown");
@@ -26,12 +112,19 @@ let currentMapFilter = "Все";
 function renderPlaces(placesArray, container, showCategoryBadge) {
   container.innerHTML = "";
 
-  if (placesArray.length === 0) {
+  let filteredByGender = placesArray;
+  if (userData.gender === "male") {
+    filteredByGender = placesArray.filter(
+      (p) => p.category !== "Beauty салоны",
+    );
+  }
+
+  if (filteredByGender.length === 0) {
     container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">По вашему запросу ничего не нашлось</p>`;
     return;
   }
 
-  placesArray.forEach((place) => {
+  filteredByGender.forEach((place) => {
     const card = document.createElement("div");
     card.className = "place-card";
 
@@ -57,6 +150,10 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
 function getFilteredPlaces() {
   let filtered = placesData;
 
+  if (userData.gender === "male") {
+    filtered = filtered.filter((p) => p.category !== "Beauty салоны");
+  }
+
   if (currentFilter !== "Все") {
     filtered = filtered.filter((p) => p.category === currentFilter);
   }
@@ -77,6 +174,21 @@ function updateView() {
   const showAll = currentFilter !== "Все" || currentSearch.trim() !== "";
   const mixed = currentFilter === "Все" && currentSearch.trim() === "";
   renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList, mixed);
+}
+
+function updateGenderVisibility() {
+  const isMale = userData.gender === "male";
+
+  document.querySelectorAll('[data-gender="female"]').forEach((el) => {
+    el.style.display = isMale ? "none" : "flex";
+  });
+
+  if (isMale && currentFilter === "Beauty салоны") {
+    currentFilter = "Все";
+    currentMapFilter = "Все";
+    syncFilterButtons("Все");
+  }
+  updateView();
 }
 
 function syncFilterButtons(filter) {
@@ -108,13 +220,17 @@ searchInput.addEventListener("input", (e) => {
     return;
   }
 
-  const results = placesData
-    .filter(
-      (p) =>
-        p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query),
-    )
-    .slice(0, 5);
+  let results = placesData.filter(
+    (p) =>
+      p.name.toLowerCase().includes(query) ||
+      p.address.toLowerCase().includes(query),
+  );
+
+  if (userData.gender === "male") {
+    results = results.filter((p) => p.category !== "Beauty салоны");
+  }
+
+  results = results.slice(0, 5);
 
   if (results.length > 0) {
     searchDropdown.innerHTML = results
@@ -267,10 +383,15 @@ function updateMapMarkers() {
   if (!markersLayer) return;
   markersLayer.clearLayers();
 
+  let baseData = placesData;
+  if (userData.gender === "male") {
+    baseData = placesData.filter((p) => p.category !== "Beauty салоны");
+  }
+
   const filtered =
     currentMapFilter === "Все"
-      ? placesData
-      : placesData.filter((p) => p.category === currentMapFilter);
+      ? baseData
+      : baseData.filter((p) => p.category === currentMapFilter);
 
   filtered.filter(hasCoords).forEach((place) => {
     const marker = L.marker([place.lat, place.lng], {
@@ -284,10 +405,15 @@ function updateHomeMapMarkers() {
   if (!homeMarkersLayer) return;
   homeMarkersLayer.clearLayers();
 
-  const filtered =
-    currentFilter === "Все"
-      ? placesData
-      : placesData.filter((p) => p.category === currentFilter);
+  let baseData = placesData;
+  if (userData.gender === "male") {
+    baseData = placesData.filter((p) => p.category !== "Beauty салоны");
+  }
+
+  let filtered = baseData;
+  if (currentFilter !== "Все") {
+    filtered = filtered.filter((p) => p.category === currentFilter);
+  }
 
   filtered
     .filter(hasCoords)
@@ -349,6 +475,8 @@ window.closeModal = function (e) {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  checkUserData();
   updateView();
+  updateGenderVisibility();
   setTimeout(initMaps, 100);
 });

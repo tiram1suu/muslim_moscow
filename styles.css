@@ -726,8 +726,6 @@ color: #0d3b2e;
     font-size: 16px;
 }
 
-/* ===== Leaflet pin markers ===== */
-
 .pin-marker {
     width: 36px;
     height: 44px;
@@ -786,4 +784,198 @@ color: #0d3b2e;
     border-radius: 100px;
     padding: 3px 8px;
     margin-bottom: 6px;
+}
+
+.onboarding-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 31, 43, 0.16);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 20px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.onboarding-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ob-skip {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    border: none;
+    background: rgba(255, 255, 255, 0.75);
+    color: #65758b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.ob-stack {
+    width: 100%;
+}
+
+.onboarding-step {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.onboarding-step.active {
+    display: flex;
+}
+
+.onboarding-step.leaving {
+    animation: obOut 0.25s ease forwards;
+}
+
+.ob-msg {
+    align-self: flex-start;
+    max-width: 86%;
+    background: #ffffff;
+    color: #1a1f2b;
+    border-radius: 22px 22px 22px 6px;
+    padding: 14px 18px;
+    font-size: 16px;
+    line-height: 1.45;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    transform-origin: bottom left;
+    animation: obPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.ob-msg strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.ob-msg span {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+    color: #65758b;
+}
+
+.ob-typing {
+    align-self: flex-start;
+    background: #ffffff;
+    border-radius: 22px 22px 22px 6px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 5px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    animation: obPop 0.3s ease both;
+}
+
+.ob-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aab4c3;
+    animation: obDot 1s infinite ease-in-out;
+}
+
+.ob-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.ob-typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.onboarding-step.shown .ob-typing,
+.onboarding-step:not(.shown) .ob-msg,
+.onboarding-step:not(.shown) .options-container {
+    display: none;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.option-btn {
+    max-width: 86%;
+    background: #0d3b2e;
+    color: #ffffff;
+    border: none;
+    border-radius: 22px 22px 6px 22px;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    transform-origin: bottom right;
+    animation: obPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.option-btn:nth-child(1) {
+    animation-delay: 0.35s;
+}
+
+.option-btn:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.option-btn:active {
+    transform: scale(0.97);
+}
+
+.options-container.locked .option-btn {
+    pointer-events: none;
+}
+
+.options-container.locked .option-btn:not(.selected) {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+@keyframes obPop {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes obOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes obDot {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
 }

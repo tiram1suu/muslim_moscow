@@ -2,6 +2,11 @@ const CAT_META = {
   Мечети: { color: "#0d3b2e" },
   "Халяль еда": { color: "#d9822b" },
   Супермаркеты: { color: "#2f6fd0" },
+  Аптеки: { color: "#2e9e6b" },
+  Больницы: { color: "#d64545" },
+  МФЦ: { color: "#1a8f96" },
+  Посольства: { color: "#6b5bd2" },
+  "Beauty салоны": { color: "#c9468a" },
 };
 
 function hasCoords(p) {
@@ -18,7 +23,7 @@ let currentFilter = "Все";
 let currentSearch = "";
 let currentMapFilter = "Все";
 
-function renderPlaces(placesArray, container) {
+function renderPlaces(placesArray, container, showCategoryBadge) {
   container.innerHTML = "";
 
   if (placesArray.length === 0) {
@@ -30,8 +35,14 @@ function renderPlaces(placesArray, container) {
     const card = document.createElement("div");
     card.className = "place-card";
 
+    const badge =
+      showCategoryBadge && place.category
+        ? `<div class="place-cat-badge" style="--cat-color:${(CAT_META[place.category] || {}).color || "#0d3b2e"}">${place.category}</div>`
+        : "";
+
     card.innerHTML = `
       <div class="place-info" onclick="openPlaceDetails(${place.id})">
+        ${badge}
         <h3>${place.name}</h3>
         <p>${place.address}</p>
       </div>
@@ -64,7 +75,8 @@ function getFilteredPlaces() {
 function updateView() {
   const filtered = getFilteredPlaces();
   const showAll = currentFilter !== "Все" || currentSearch.trim() !== "";
-  renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList);
+  const mixed = currentFilter === "Все" && currentSearch.trim() === "";
+  renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList, mixed);
 }
 
 function syncFilterButtons(filter) {
@@ -175,6 +187,14 @@ function pinGlyph(category, color, stroke) {
     inner = `<path d="M7 3v6a2.5 2.5 0 0 0 5 0V3M9.5 3v18" ${common}/><path d="M17 21V3c-2.2 1.6-3.2 4-3.2 7H17" ${common}/>`;
   } else if (category === "Супермаркеты") {
     inner = `<path d="M5 8h14l-1 12H6z" ${common}/><path d="M9 8V7a3 3 0 0 1 6 0v1" ${common}/>`;
+  } else if (category === "Больницы") {
+    inner = `<path d="M12 4v16M4 12h16" ${common}/>`;
+  } else if (category === "Аптеки") {
+    inner = `<g transform="rotate(-45 12 12)"><rect x="2.5" y="8" width="19" height="8" rx="4" ${common}/><path d="M12 8v8" ${common}/></g>`;
+  } else if (category === "Посольства") {
+    inner = `<path d="M6 21V4" ${common}/><path d="M6 5h12l-3 4 3 4H6" ${common}/>`;
+  } else if (category === "МФЦ") {
+    inner = `<path d="M6 3h8l4 4v14H6z" ${common}/><path d="M14 3v4h4M9 12h6M9 16h6" ${common}/>`;
   } else {
     inner = `<path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12l-5.5-2L10 8.5z" ${common}/>`;
   }

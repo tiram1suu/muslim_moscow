@@ -152,10 +152,10 @@
       </section>
 
       <section class="tab-content" id="tab-favorites">
-        <div class="empty-state">
-          <h3>Сохранённые места</h3>
-          <p>Раздел избранного скоро появится.</p>
+        <div class="section-title" style="padding-top: 20px;">
+          <span>Ваши места</span> <span>сохранено</span>
         </div>
+        <div class="places-list" id="favoritesList"></div>
       </section>
 
       <section class="tab-content" id="tab-profile">
@@ -186,7 +186,7 @@
     </nav>
 
     <div class="modal-overlay" id="placeModal" onclick="closeModal(event)">
-      <div class="modal-content">
+      <div class="modal-content" onclick="event.stopPropagation()">
         <div class="modal-close" onclick="closeModal()">×</div>
         <h2 class="modal-title" id="modalTitle"></h2>
         <p class="modal-address" id="modalAddress"></p>
@@ -211,6 +211,9 @@
           <div class="modal-detail-label">Особенности</div>
           <div class="modal-detail-value" id="modalFeatures"></div>
         </div>
+        <button class="modal-fav-btn" id="modalFavBtn" onclick="toggleFavoriteFromModal()">
+          Добавить в избранное
+        </button>
       </div>
     </div>
 

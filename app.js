@@ -107,6 +107,29 @@ function checkUserData() {
   }
 }
 
+let favorites = JSON.parse(localStorage.getItem("muslim_favorites")) || [];
+
+function saveFavorites() {
+  localStorage.setItem("muslim_favorites", JSON.stringify(favorites));
+}
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((favId) => favId !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveFavorites();
+  updateView();
+  updateModalFavBtn();
+  if (typeof updateMapMarkers === "function") updateMapMarkers();
+  if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
+}
+
+window.toggleFavoriteFromModal = function () {
+  if (currentModalPlaceId) toggleFavorite(currentModalPlaceId);
+};
+
 function updateChecklistFab() {
   const fab = document.getElementById("checklistFab");
   if (!fab) return;
@@ -403,6 +426,7 @@ window.showOnMap = function (id) {
 };
 
 const placesList = document.getElementById("placesList");
+const favoritesList = document.getElementById("favoritesList");
 const searchInput = document.getElementById("searchInput");
 const searchDropdown = document.getElementById("searchDropdown");
 const placeModal = document.getElementById("placeModal");
@@ -422,11 +446,16 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
   }
 
   if (filteredByGender.length === 0) {
-    container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">По вашему запросу ничего не нашлось</p>`;
+    if (container === favoritesList) {
+      container.innerHTML = `<div class="empty-state"><div class="icon">♡</div><h3>Здесь пока ничего нет</h3><p>Понравилось какое-то место? Нажмите на сердечко, и оно появится здесь.</p></div>`;
+    } else {
+      container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">По вашему запросу ничего не нашлось</p>`;
+    }
     return;
   }
 
   filteredByGender.forEach((place) => {
+    const isFav = favorites.includes(place.id);
     const card = document.createElement("div");
     card.className = "place-card";
 
@@ -443,6 +472,9 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
       </div>
       <div class="place-actions">
         ${place.hasClosedRooms ? `<div class="place-badge">Есть комнаты</div>` : ""}
+        <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${place.id}); event.stopPropagation();">
+          ${isFav ? "♥" : "♡"}
+        </button>
       </div>
     `;
     container.appendChild(card);
@@ -476,6 +508,9 @@ function updateView() {
   const showAll = currentFilter !== "Все" || currentSearch.trim() !== "";
   const mixed = currentFilter === "Все" && currentSearch.trim() === "";
   renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList, mixed);
+
+  const favPlaces = placesData.filter((p) => favorites.includes(p.id));
+  renderPlaces(favPlaces, favoritesList, false);
 }
 
 function updateGenderVisibility() {
@@ -736,9 +771,12 @@ window.openPlaceFromMap = function () {
   if (activeMapPlaceId) openPlaceDetails(activeMapPlaceId);
 };
 
+let currentModalPlaceId = null;
+
 window.openPlaceDetails = function (id) {
   const place = placesData.find((p) => p.id === id);
   if (!place) return;
+  currentModalPlaceId = id;
 
   document.getElementById("modalTitle").textContent = place.name;
   document.getElementById("modalAddress").textContent = place.address;
@@ -763,8 +801,22 @@ window.openPlaceDetails = function (id) {
     place.features || []
   ).join(", ");
 
+  updateModalFavBtn();
   placeModal.classList.add("active");
 };
+
+function updateModalFavBtn() {
+  const btn = document.getElementById("modalFavBtn");
+  if (!currentModalPlaceId) return;
+  const isFav = favorites.includes(currentModalPlaceId);
+  if (isFav) {
+    btn.classList.add("active");
+    btn.textContent = "Уже в избранном";
+  } else {
+    btn.classList.remove("active");
+    btn.textContent = "Добавить в избранное";
+  }
+}
 
 window.closeModal = function (e) {
   if (
@@ -773,6 +825,7 @@ window.closeModal = function (e) {
     e.target.classList.contains("modal-close")
   ) {
     placeModal.classList.remove("active");
+    currentModalPlaceId = null;
   }
 };
 

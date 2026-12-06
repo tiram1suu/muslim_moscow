@@ -59,7 +59,7 @@
             <span>Поэтому на первые 22 дня у вас будет чеклист: он поможет освоиться и покажет, где рядом мечеть, халяль-кафе и супермаркет.</span>
           </div>
           <div class="options-container">
-            <button class="option-btn" onclick="finishOnboarding()">Понятно</button>
+            <button class="option-btn" onclick="showChecklistSpot()">Где он?</button>
           </div>
         </div>
 
@@ -213,6 +213,38 @@
         </div>
       </div>
     </div>
+
+    <div class="fab-wrap hidden" id="checklistFab">
+      <div class="fab-tip" id="fabTip">Нажмите сюда, чтобы открыть чеклист</div>
+      <button class="fab-btn" onclick="openChecklist()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span class="fab-text"><b id="fabTitle">Чеклист</b><small id="fabDay">День 1 из 22</small></span>
+      </button>
+    </div>
+
+    <div class="modal-overlay" id="checklistModal" onclick="closeChecklist()">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-close" onclick="closeChecklist()">×</div>
+        <div class="modal-title" id="clTitle">Чеклист на первые дни</div>
+        <div class="modal-address" id="clSub" style="margin-bottom: 16px;"></div>
+
+        <div class="cl-tabs">
+          <button class="cl-tab active" data-tab="nearby" onclick="setChecklistTab('nearby')">Рядом</button>
+          <button class="cl-tab" data-tab="sos" onclick="setChecklistTab('sos')">Номера</button>
+          <button class="cl-tab" data-tab="apps" onclick="setChecklistTab('apps')">Приложения</button>
+        </div>
+
+        <div class="cl-pane" id="clPaneNearby">
+          <div class="cl-progress"><div class="cl-bar" id="clBar"></div></div>
+          <div class="cl-progress-label" id="clProgressLabel"></div>
+          <div id="clList"></div>
+          <div class="cl-hint" id="clHint"></div>
+        </div>
+        <div class="cl-pane" id="clPaneSos" style="display:none"></div>
+        <div class="cl-pane" id="clPaneApps" style="display:none"></div>
+      </div>
+    </div>
+
   </div>
 
   <script src="places.js"></script>

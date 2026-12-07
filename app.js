@@ -67,6 +67,7 @@ window.selectOption = function (btn, type) {
     } else if (userData.visit === "first") {
       startChecklistClock();
       persistUser();
+      updateProfileUI();
       updateGenderVisibility();
       nextOnboardingStep("step-gender", "step-tip");
     } else {
@@ -79,6 +80,7 @@ window.finishOnboarding = function () {
   if (userData.visit === "first") startChecklistClock();
   persistUser();
   onboardingScreen.classList.add("hidden");
+  updateProfileUI();
   updateGenderVisibility();
   updateChecklistFab();
 };
@@ -99,6 +101,7 @@ function checkUserData() {
       persistUser();
     }
     onboardingScreen.classList.add("hidden");
+    updateProfileUI();
     updateGenderVisibility();
     updateChecklistFab();
   } else {
@@ -122,6 +125,7 @@ function toggleFavorite(id) {
   saveFavorites();
   updateView();
   updateModalFavBtn();
+  updateProfileUI();
   if (typeof updateMapMarkers === "function") updateMapMarkers();
   if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
 }
@@ -826,6 +830,118 @@ window.closeModal = function (e) {
   ) {
     placeModal.classList.remove("active");
     currentModalPlaceId = null;
+  }
+};
+
+window.handleAvatarUpload = function (event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const base64Image = e.target.result;
+    localStorage.setItem("muslim_avatar", base64Image);
+    applyAvatar(base64Image);
+  };
+  reader.readAsDataURL(file);
+};
+
+function applyAvatar(base64Image) {
+  const avatarImg = document.getElementById("avatarImage");
+  const avatarPlaceholder = document.getElementById("avatarPlaceholder");
+  avatarImg.src = base64Image;
+  avatarImg.style.display = "block";
+  avatarPlaceholder.style.display = "none";
+
+  const headerImg = document.getElementById("headerAvatarImg");
+  const headerText = document.getElementById("headerAvatarText");
+  headerImg.src = base64Image;
+  headerImg.style.display = "block";
+  headerText.style.display = "none";
+}
+
+window.enableNameEdit = function () {
+  const container = document.getElementById("nameContainer");
+  const text = document.getElementById("profileNameText");
+  const input = document.getElementById("profileNameInput");
+
+  text.style.display = "none";
+  container.querySelector(".edit-name-icon").style.display = "none";
+  input.style.display = "block";
+  input.value = userData.name || "Гость";
+  input.focus();
+};
+
+window.saveName = function () {
+  const input = document.getElementById("profileNameInput");
+  const text = document.getElementById("profileNameText");
+  const container = document.getElementById("nameContainer");
+
+  const newName = input.value.trim();
+  if (newName) {
+    userData.name = newName;
+    localStorage.setItem("muslim_app_user", JSON.stringify(userData));
+    text.textContent = newName;
+    if (!localStorage.getItem("muslim_avatar")) {
+      document.getElementById("headerAvatarText").textContent = newName
+        .charAt(0)
+        .toUpperCase();
+    }
+  }
+
+  input.style.display = "none";
+  text.style.display = "block";
+  container.querySelector(".edit-name-icon").style.display = "block";
+};
+
+window.handleNameEnter = function (event) {
+  if (event.key === "Enter") {
+    event.target.blur();
+  }
+};
+
+function updateProfileUI() {
+  const nameText = document.getElementById("profileNameText");
+  if (userData.name) {
+    nameText.textContent = userData.name;
+    if (!localStorage.getItem("muslim_avatar")) {
+      document.getElementById("headerAvatarText").textContent = userData.name
+        .charAt(0)
+        .toUpperCase();
+    }
+  } else {
+    nameText.textContent = "Гость";
+  }
+
+  const statusText = document.getElementById("profileStatusText");
+  if (userData.visit === "first") statusText.textContent = "Путешественник";
+  else statusText.textContent = "Житель Москвы";
+
+  document.getElementById("statFavCount").textContent = favorites.length;
+
+  const daysText = document.getElementById("statDaysCount");
+  const daysLabel = document.getElementById("lblDaysCount");
+  if (userData.visit === "frequent") {
+    daysText.textContent = "∞";
+    daysLabel.textContent = "Вы здесь дома";
+  } else {
+    daysText.textContent = getChecklistDay() || "1";
+    daysLabel.textContent = "День в Москве";
+  }
+
+  const savedAvatar = localStorage.getItem("muslim_avatar");
+  if (savedAvatar) applyAvatar(savedAvatar);
+}
+
+window.resetApp = function () {
+  if (
+    confirm(
+      "Хотите пройти анкету заново? Ваши настройки и прогресс будут сброшены.",
+    )
+  ) {
+    localStorage.removeItem("muslim_app_user");
+    localStorage.removeItem("muslim_favorites");
+    localStorage.removeItem("muslim_avatar");
+    location.reload();
   }
 };
 

@@ -69,7 +69,10 @@
     <header class="app-header">
       <div class="header">
         <div class="logo">Muslim <span>Moscow</span></div>
-        <div class="profile" onclick="switchTab('profile')">Г</div>
+        <div class="profile" id="headerProfileBtn" onclick="switchTab('profile')">
+          <span id="headerAvatarText">Г</span>
+          <img id="headerAvatarImg" style="display: none;" src="" alt="Avatar">
+        </div>
       </div>
     </header>
 
@@ -159,9 +162,51 @@
       </section>
 
       <section class="tab-content" id="tab-profile">
-        <div class="empty-state">
-          <h3>Профиль</h3>
-          <p>Настройки профиля в разработке.</p>
+        <div class="profile-container">
+          <div class="profile-header-card">
+            <div class="avatar-wrapper" onclick="document.getElementById('avatarInput').click()">
+              <div class="avatar-circle" id="avatarCircle">
+                <span id="avatarPlaceholder">Г</span>
+                <img id="avatarImage" style="display: none;" src="" alt="Profile">
+              </div>
+              <div class="edit-icon">✎</div>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+
+            <div class="profile-name-container" onclick="enableNameEdit()" id="nameContainer">
+              <div class="profile-name" id="profileNameText">Гость</div>
+              <div class="edit-name-icon">✎</div>
+              <input type="text" class="edit-name-input" id="profileNameInput" onblur="saveName()" onkeypress="handleNameEnter(event)">
+            </div>
+
+            <div class="profile-subtitle" id="profileStatusText">Путешественник</div>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <div class="stat-value" id="statFavCount">0</div>
+                <div class="stat-label" id="lblFavCount">В избранном</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="statDaysCount">1</div>
+                <div class="stat-label" id="lblDaysCount">День в Москве</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <div class="settings-item" onclick="openChecklist('sos')">
+              <div class="settings-left">
+                <div class="settings-icon" style="font-family: sans-serif;">✆</div>
+                <div class="settings-text" id="lblUseful">Номера и приложения</div>
+              </div>
+            </div>
+            <div class="settings-item danger" onclick="resetApp()">
+              <div class="settings-left">
+                <div class="settings-icon" style="font-family: sans-serif; font-size: 25px;">↺</div>
+                <div class="settings-text" id="lblReset">Пройти анкету заново</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>

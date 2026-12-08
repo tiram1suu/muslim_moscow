@@ -1591,3 +1591,181 @@ body {
 .app-tile.has-icon span {
     display: none;
 }
+
+.search input::placeholder {
+    color: #6b7a8f;
+}
+
+.benefit-label {
+    color: #55657a;
+}
+
+.nav-item {
+    color: #6b7a8f;
+}
+
+.nav-item.active {
+    color: #0d3b2e;
+}
+
+.fav-btn {
+    color: #94a3b8;
+}
+
+.fav-btn.active {
+    color: #ef4444;
+}
+
+.empty-state {
+    color: #6b7a8f;
+}
+
+.place-card {
+    cursor: pointer;
+}
+
+.place-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    padding-right: 24px;
+}
+
+.place-info::after {
+    content: "›";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #8a99ae;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.app-content {
+    padding-bottom: 96px;
+}
+
+.filter-btn {
+    color: #4e5d73;
+}
+
+.filter-btn.active {
+    background: #0d3b2e;
+    border-color: #0d3b2e;
+    color: #ffffff;
+}
+
+.filter-btn[data-filter]:not([data-filter="Все"])::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cat-color, #0d3b2e);
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.filter-btn.active::before {
+    background: #ffffff;
+}
+
+.map-overlay-filters {
+    top: 12px;
+}
+
+.map-overlay-filters+.leaflet-container {
+    padding-top: 56px;
+}
+
+#map {
+    padding-top: 56px;
+}
+
+.map-legend-btn {
+    position: absolute;
+    bottom: 90px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e3e8ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d3b2e;
+    z-index: 10;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.map-legend-popup {
+    position: absolute;
+    bottom: 140px;
+    right: 16px;
+    width: 220px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    padding: 12px 14px;
+    z-index: 11;
+    display: none;
+    font-size: 12px;
+    color: #1a1f2b;
+    line-height: 1.5;
+}
+
+.map-legend-popup.active {
+    display: block;
+}
+
+.map-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.map-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.settings-item.danger .settings-text {
+    color: #1a1f2b;
+}
+
+.settings-item.danger .settings-icon {
+    background: #f4f6f8;
+    color: #0d3b2e;
+}
+
+.settings-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.edit-name-icon {
+    display: none;
+}
+
+.empty-cta {
+    margin-top: 16px;
+    background: #0d3b2e;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}

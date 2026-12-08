@@ -197,17 +197,60 @@
 
           <div class="map-filters" id="homeFilters">
             <div class="filter-btn active" data-filter="Все">Все</div>
-            <div class="filter-btn" data-filter="Мечети">Мечети</div>
-            <div class="filter-btn" data-filter="Халяль еда">Еда</div>
-            <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
-            <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
-            <div class="filter-btn" data-filter="Больницы">Больницы</div>
-            <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
-            <div class="filter-btn" data-filter="Посольства">Посольства</div>
+            <div
+              class="filter-btn"
+              data-filter="Мечети"
+              style="--cat-color: #0d3b2e"
+            >
+              Мечети
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Халяль еда"
+              style="--cat-color: #d9822b"
+            >
+              Еда
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Супермаркеты"
+              style="--cat-color: #2f6fd0"
+            >
+              Магазины
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Аптеки"
+              style="--cat-color: #2e9e6b"
+            >
+              Аптеки
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Больницы"
+              style="--cat-color: #d64545"
+            >
+              Больницы
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="МФЦ"
+              style="--cat-color: #1a8f96"
+            >
+              МФЦ
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Посольства"
+              style="--cat-color: #6b5bd2"
+            >
+              Посольства
+            </div>
             <div
               class="filter-btn"
               data-filter="Beauty салоны"
               data-gender="female"
+              style="--cat-color: #c9468a"
             >
               Beauty
             </div>
@@ -244,17 +287,60 @@
           <div id="map"></div>
           <div class="map-overlay-filters" id="mapOverlayFilters">
             <div class="filter-btn active" data-filter="Все">Все</div>
-            <div class="filter-btn" data-filter="Мечети">Мечети</div>
-            <div class="filter-btn" data-filter="Халяль еда">Еда</div>
-            <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
-            <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
-            <div class="filter-btn" data-filter="Больницы">Больницы</div>
-            <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
-            <div class="filter-btn" data-filter="Посольства">Посольства</div>
+            <div
+              class="filter-btn"
+              data-filter="Мечети"
+              style="--cat-color: #0d3b2e"
+            >
+              Мечети
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Халяль еда"
+              style="--cat-color: #d9822b"
+            >
+              Еда
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Супермаркеты"
+              style="--cat-color: #2f6fd0"
+            >
+              Магазины
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Аптеки"
+              style="--cat-color: #2e9e6b"
+            >
+              Аптеки
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Больницы"
+              style="--cat-color: #d64545"
+            >
+              Больницы
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="МФЦ"
+              style="--cat-color: #1a8f96"
+            >
+              МФЦ
+            </div>
+            <div
+              class="filter-btn"
+              data-filter="Посольства"
+              style="--cat-color: #6b5bd2"
+            >
+              Посольства
+            </div>
             <div
               class="filter-btn"
               data-filter="Beauty салоны"
               data-gender="female"
+              style="--cat-color: #c9468a"
             >
               Beauty
             </div>
@@ -275,6 +361,21 @@
             <span id="favSub">сохранено</span>
           </div>
           <div class="places-list" id="favoritesList"></div>
+          <div class="empty-state" id="favoritesEmpty" style="display: none">
+            <div class="icon">♡</div>
+            <h3 id="emptyFavTitle">Здесь пока ничего нет</h3>
+            <p id="emptyFavText">
+              Понравилось какое-то место? Нажмите на сердечко, и оно появится
+              здесь.
+            </p>
+            <button
+              class="empty-cta"
+              id="emptyFavBtn"
+              onclick="switchTab('map')"
+            >
+              Открыть карту
+            </button>
+          </div>
         </section>
 
         <section class="tab-content" id="tab-profile">
@@ -317,13 +418,8 @@
                 onchange="handleAvatarUpload(event)"
               />
 
-              <div
-                class="profile-name-container"
-                onclick="enableNameEdit()"
-                id="nameContainer"
-              >
+              <div class="profile-name-container" id="nameContainer">
                 <div class="profile-name" id="profileNameText">Гость</div>
-                <div class="edit-name-icon">✎</div>
                 <input
                   type="text"
                   class="edit-name-input"
@@ -348,8 +444,23 @@
             <div class="settings-list">
               <div class="settings-item" onclick="toggleLanguage()">
                 <div class="settings-left">
-                  <div class="settings-icon" style="font-family: sans-serif">
-                    🌐︎
+                  <div class="settings-icon">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                      ></path>
+                    </svg>
                   </div>
                   <div class="settings-text" id="lblLang">Язык приложения</div>
                 </div>
@@ -357,21 +468,45 @@
               </div>
               <div class="settings-item" onclick="openChecklist('sos')">
                 <div class="settings-left">
-                  <div class="settings-icon" style="font-family: sans-serif">
-                    ✆
+                  <div class="settings-icon">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
+                      ></path>
+                    </svg>
                   </div>
                   <div class="settings-text" id="lblUseful">
-                    Номера и приложения
+                    Экстренные номера и приложения
                   </div>
                 </div>
               </div>
-              <div class="settings-item danger" onclick="resetApp()">
+              <div class="settings-item" onclick="resetApp()">
                 <div class="settings-left">
-                  <div
-                    class="settings-icon"
-                    style="font-family: sans-serif; font-size: 25px"
-                  >
-                    ↺
+                  <div class="settings-icon">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.3 2.6L3 8"
+                      ></path>
+                      <polyline points="3 3 3 8 8 8"></polyline>
+                    </svg>
                   </div>
                   <div class="settings-text" id="lblReset">
                     Пройти анкету заново

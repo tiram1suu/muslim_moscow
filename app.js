@@ -26,7 +26,7 @@ const translations = {
     catPharmacy: "Аптеки",
     catEmbassy: "Посольства",
     catMfc: "МФЦ",
-    lblUseful: "Номера и приложения",
+    lblUseful: "Экстренные номера и приложения",
     clTitlePlain: "Полезное в Москве",
     clSubPlain: "Что рядом, экстренные номера и нужные приложения.",
     clTabNearby: "Рядом",
@@ -73,10 +73,11 @@ const translations = {
     hintText: "Нажмите на место, чтобы посмотреть подробности.",
 
     favTitle: "Сохранённые места",
-    favSub: "в избранном",
+    favSub: "{n} сохранено",
     emptyFavTitle: "Здесь пока ничего нет",
     emptyFavText:
       "Понравилось какое-то место? Нажмите на сердечко, и оно появится здесь.",
+    emptyFavBtn: "Открыть карту",
     notFound: "По вашему запросу ничего не нашлось",
 
     navHome: "Главная",
@@ -152,7 +153,7 @@ const translations = {
     catPharmacy: "Pharmacies",
     catEmbassy: "Embassies",
     catMfc: "Gov. services",
-    lblUseful: "Numbers & apps",
+    lblUseful: "Emergency numbers & apps",
     clTitlePlain: "Useful in Moscow",
     clSubPlain: "What's nearby, emergency numbers and handy apps.",
     clTabNearby: "Nearby",
@@ -200,9 +201,10 @@ const translations = {
     hintText: "Tap a place to see more details.",
 
     favTitle: "Saved places",
-    favSub: "saved",
+    favSub: "{n} saved",
     emptyFavTitle: "Nothing here yet",
     emptyFavText: "Found a place you like? Tap the heart to save it here.",
+    emptyFavBtn: "Open the map",
     notFound: "No places found",
 
     navHome: "Home",
@@ -326,12 +328,16 @@ function applyLanguage() {
   document.getElementById("hintText").textContent = t("hintText");
 
   document.getElementById("favTitle").textContent = t("favTitle");
-  document.getElementById("favSub").textContent = t("favSub");
+  document.getElementById("emptyFavTitle").textContent = t("emptyFavTitle");
+  document.getElementById("emptyFavText").textContent = t("emptyFavText");
+  document.getElementById("emptyFavBtn").textContent = t("emptyFavBtn");
+  updateFavCount();
 
   document.getElementById("lblFavCount").textContent = t("lblFavCount");
   document.getElementById("lblLang").textContent = t("lblLang");
   document.getElementById("valLang").textContent = t("valLang");
   document.getElementById("lblReset").textContent = t("lblReset");
+  document.getElementById("lblUseful").textContent = t("lblUseful");
   updateProfileUI();
 
   const creditsAbout = document.getElementById("creditsAbout");
@@ -375,6 +381,11 @@ function applyLanguage() {
   updateGenderVisibility();
   renderChecklist();
   updateChecklistFab();
+}
+
+function updateFavCount() {
+  const el = document.getElementById("favSub");
+  if (el) el.textContent = t("favSub").replace("{n}", favorites.length);
 }
 
 window.toggleLanguage = function () {
@@ -436,10 +447,8 @@ function getChecklistDay() {
     now.getMonth(),
     now.getDate(),
   );
-
   const diffTime = Math.abs(currentDate - startDate);
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
   return diffDays + 1;
 }
 
@@ -818,6 +827,7 @@ function toggleFavorite(id) {
   updateView();
   updateModalFavBtn();
   updateProfileUI();
+  updateFavCount();
   if (typeof updateMapMarkers === "function") updateMapMarkers();
   if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
 }
@@ -838,11 +848,15 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
 
   if (filteredByGender.length === 0) {
     if (container === favoritesList) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">♡</div><h3>${t("emptyFavTitle")}</h3><p>${t("emptyFavText")}</p></div>`;
+      const emptyBlock = document.getElementById("favoritesEmpty");
+      emptyBlock.style.display = "block";
     } else {
       container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">${t("notFound")}</p>`;
     }
     return;
+  } else {
+    const emptyBlock = document.getElementById("favoritesEmpty");
+    if (emptyBlock) emptyBlock.style.display = "none";
   }
 
   filteredByGender.forEach((place) => {
@@ -854,6 +868,16 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
       currentLang === "en" && place.nameEn ? place.nameEn : place.name;
     const displayAddress =
       currentLang === "en" && place.addressEn ? place.addressEn : place.address;
+
+    const roomsLabel =
+      place.category === "Мечети"
+        ? currentLang === "ru"
+          ? "Женский молельный зал"
+          : "Women’s prayer room"
+        : currentLang === "ru"
+          ? "Закрытые комнаты"
+          : "Closed rooms";
+
     const badge =
       showCategoryBadge && place.category
         ? `<div class="place-cat-badge" style="--cat-color:${(CAT_META[place.category] || {}).color || "#0d3b2e"}">${catLabel(place.category)}</div>`
@@ -866,7 +890,7 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
                 <p>${displayAddress}</p>
             </div>
             <div class="place-actions">
-                ${place.hasClosedRooms ? `<div class="place-badge">${currentLang === "ru" ? "Есть комнаты" : "Has rooms"}</div>` : ""}
+                ${place.hasClosedRooms ? `<div class="place-badge">${roomsLabel}</div>` : ""}
                 <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${place.id}); event.stopPropagation();">
                     ${isFav ? "♥" : "♡"}
                 </button>
@@ -925,6 +949,7 @@ function updateView() {
 
   const favPlaces = placesData.filter((p) => favorites.includes(p.id));
   renderPlaces(favPlaces, favoritesList, false);
+  updateFavCount();
 }
 
 function syncFilterButtons(filter) {
@@ -1331,7 +1356,6 @@ window.enableNameEdit = function () {
   const input = document.getElementById("profileNameInput");
 
   text.style.display = "none";
-  container.querySelector(".edit-name-icon").style.display = "none";
   input.style.display = "block";
   input.value = userData.name || t("profileName");
   input.focus();
@@ -1340,7 +1364,6 @@ window.enableNameEdit = function () {
 window.saveName = function () {
   const input = document.getElementById("profileNameInput");
   const text = document.getElementById("profileNameText");
-  const container = document.getElementById("nameContainer");
 
   const newName = input.value.trim();
   if (newName) {
@@ -1351,7 +1374,6 @@ window.saveName = function () {
 
   input.style.display = "none";
   text.style.display = "block";
-  container.querySelector(".edit-name-icon").style.display = "block";
 };
 
 window.handleNameEnter = function (event) {

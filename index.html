@@ -20,46 +20,46 @@
         <div class="onboarding-step active" id="step-welcome">
           <div class="ob-typing"><span></span><span></span><span></span></div>
           <div class="ob-msg">
-            <strong>Ассаляму алейкум</strong>
-            <span>Это городской гид Muslim Moscow. Покажу, где рядом мечеть, халяльная еда и места для намаза.</span>
+            <strong id="obWelcomeTitle">Ассаляму алейкум</strong>
+            <span id="obWelcomeDesc">Это городской гид Muslim Moscow. Покажу, где рядом мечеть, халяльная еда и места для намаза.</span>
           </div>
           <div class="options-container">
-            <button class="option-btn" onclick="finishOnboarding()">Перейти в приложение</button>
-            <button class="option-btn" onclick="nextOnboardingStep('step-welcome', 'step-visit')">Настроить под себя</button>
+            <button class="option-btn" onclick="finishOnboarding()" id="btnSkipOb">Перейти в приложение</button>
+            <button class="option-btn" onclick="nextOnboardingStep('step-welcome', 'step-visit')" id="btnPersonalize">Настроить под себя</button>
           </div>
         </div>
 
         <div class="onboarding-step" id="step-visit">
           <div class="ob-typing"><span></span><span></span><span></span></div>
           <div class="ob-msg">
-            <strong>Вы впервые в Москве?</strong>
+            <strong id="obVisitTitle">Вы впервые в Москве?</strong>
           </div>
           <div class="options-container">
-            <button class="option-btn" data-value="first" onclick="selectOption(this, 'visit')">Да, я здесь впервые</button>
-            <button class="option-btn" data-value="frequent" onclick="selectOption(this, 'visit')">Нет, уже был(а) / живу здесь</button>
+            <button class="option-btn" data-value="first" onclick="selectOption(this, 'visit')" id="btnFirstVisit">Да, я здесь впервые</button>
+            <button class="option-btn" data-value="frequent" onclick="selectOption(this, 'visit')" id="btnFrequentVisit">Нет, уже был(а) / живу здесь</button>
           </div>
         </div>
 
         <div class="onboarding-step" id="step-gender">
           <div class="ob-typing"><span></span><span></span><span></span></div>
           <div class="ob-msg">
-            <strong>Ваш пол</strong>
-            <span>Это поможет нам настроить приложение под ваши потребности (например, скрыть женские салоны).</span>
+            <strong id="obGenderTitle">Ваш пол</strong>
+            <span id="obGenderDesc">Это поможет нам настроить приложение под ваши потребности (например, скрыть женские салоны).</span>
           </div>
           <div class="options-container">
-            <button class="option-btn" data-value="male" onclick="selectOption(this, 'gender')">Мужчина</button>
-            <button class="option-btn" data-value="female" onclick="selectOption(this, 'gender')">Женщина</button>
+            <button class="option-btn" data-value="male" onclick="selectOption(this, 'gender')" id="btnMale">Мужчина</button>
+            <button class="option-btn" data-value="female" onclick="selectOption(this, 'gender')" id="btnFemale">Женщина</button>
           </div>
         </div>
 
         <div class="onboarding-step" id="step-tip">
           <div class="ob-typing"><span></span><span></span><span></span></div>
           <div class="ob-msg">
-            <strong>Вы в Москве впервые</strong>
-            <span>Поэтому на первые 22 дня у вас будет чеклист: он поможет освоиться и покажет, где рядом мечеть, халяль-кафе и супермаркет.</span>
+            <strong id="obTipTitle">Вы в Москве впервые</strong>
+            <span id="obTipDesc">Поэтому на первые 22 дня у вас будет чеклист: он поможет освоиться и покажет, где рядом мечеть, халяль-кафе и супермаркет.</span>
           </div>
           <div class="options-container">
-            <button class="option-btn" onclick="showChecklistSpot()">Где он?</button>
+            <button class="option-btn" onclick="showChecklistSpot()" id="btnTipWhere">Где он?</button>
           </div>
         </div>
 
@@ -77,87 +77,86 @@
     </header>
 
     <main class="app-content" id="appContent">
+
       <section class="tab-content active" id="tab-home">
         <div class="greeting">
-          <h1>Ассаляму алейкум!</h1>
-          <p>Ваш помощник в Москве</p>
+          <h1 id="greetTitle">Ассаляму алейкум</h1>
+          <p id="greetSubtitle">Персональный гид по городу</p>
         </div>
 
         <div class="search-container">
           <div class="search">
             <div class="search-icon"></div>
-            <input type="text" id="searchInput" placeholder="Найти место или ввести адрес..." autocomplete="off" />
+            <input type="text" id="searchInput" placeholder="Поиск по названию или адресу..." autocomplete="off">
           </div>
           <div class="search-dropdown" id="searchDropdown"></div>
         </div>
 
         <div class="map-preview-container" onclick="switchTab('map')">
           <div id="homeMap"></div>
-          <div class="map-overlay-label">Посмотреть все места на карте</div>
+          <div class="map-overlay-label" id="openMapLabel">Открыть полную карту</div>
         </div>
 
         <div class="map-filters" id="homeFilters">
-          <button class="filter-btn active" data-filter="Все">Все</button>
-          <button class="filter-btn" data-filter="Мечети">Мечети</button>
-          <button class="filter-btn" data-filter="Халяль еда">Рестораны</button>
-          <button class="filter-btn" data-filter="Супермаркеты">Магазины</button>
-          <button class="filter-btn" data-filter="Аптеки">Аптеки</button>
-          <button class="filter-btn" data-filter="Больницы">Больницы</button>
-          <button class="filter-btn" data-filter="МФЦ">МФЦ</button>
-          <button class="filter-btn" data-filter="Посольства">Посольства</button>
-          <button class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</button>
+          <div class="filter-btn active" data-filter="Все">Все</div>
+          <div class="filter-btn" data-filter="Мечети">Мечети</div>
+          <div class="filter-btn" data-filter="Халяль еда">Еда</div>
+          <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
+          <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
+          <div class="filter-btn" data-filter="Больницы">Больницы</div>
+          <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
+          <div class="filter-btn" data-filter="Посольства">Посольства</div>
+          <div class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</div>
         </div>
+
         <div class="daily-benefits">
           <div class="benefit-item">
-            <div class="benefit-label">Намаз</div>
+            <div class="benefit-label" id="lblPrayer">Намаз</div>
             <div class="benefit-value" id="livePrayerName">...</div>
             <div class="benefit-sub" id="livePrayerTime">...</div>
           </div>
           <div class="benefit-item">
-            <div class="benefit-label">Погода</div>
+            <div class="benefit-label" id="lblWeather">Погода</div>
             <div class="benefit-value" id="liveTemp">...</div>
             <div class="benefit-sub" id="liveWeatherDesc">...</div>
           </div>
           <div class="benefit-item">
-            <div class="benefit-label">Мечеть</div>
+            <div class="benefit-label" id="lblMosque">Мечеть</div>
             <div class="benefit-value" id="liveMosqueDistance">...</div>
             <div class="benefit-sub" id="liveMosqueName">...</div>
           </div>
         </div>
 
-        <div class="section-title">
-          <span>Рекомендуемые</span>
+        <div class="section-title" id="recommendationsTitle">
+          <span id="recTitle">Рекомендуем</span>
         </div>
-
         <div class="places-list" id="placesList"></div>
-        <div class="hint">Нажмите на место, чтобы посмотреть подробности.</div>
+        <div class="hint" id="hintText">Нажмите на карточку, чтобы узнать подробности.</div>
       </section>
 
       <section class="tab-content" id="tab-map">
         <div id="map"></div>
         <div class="map-overlay-filters" id="mapOverlayFilters">
-          <button class="filter-btn active" data-filter="Все">Все</button>
-          <button class="filter-btn" data-filter="Мечети">Мечети</button>
-          <button class="filter-btn" data-filter="Халяль еда">Рестораны</button>
-          <button class="filter-btn" data-filter="Супермаркеты">Магазины</button>
-          <button class="filter-btn" data-filter="Аптеки">Аптеки</button>
-          <button class="filter-btn" data-filter="Больницы">Больницы</button>
-          <button class="filter-btn" data-filter="МФЦ">МФЦ</button>
-          <button class="filter-btn" data-filter="Посольства">Посольства</button>
-          <button class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</button>
+          <div class="filter-btn active" data-filter="Все">Все</div>
+          <div class="filter-btn" data-filter="Мечети">Мечети</div>
+          <div class="filter-btn" data-filter="Халяль еда">Еда</div>
+          <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
+          <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
+          <div class="filter-btn" data-filter="Больницы">Больницы</div>
+          <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
+          <div class="filter-btn" data-filter="Посольства">Посольства</div>
+          <div class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</div>
         </div>
         <div class="map-bottom-card" id="mapBottomCard">
           <button class="close-card" onclick="closeMapCard()">×</button>
-          <h4 id="mapCardTitle"></h4>
-          <p id="mapCardAddress"></p>
-          <button onclick="openPlaceFromMap()">Подробнее</button>
+          <h4 id="mapCardTitle">Название</h4>
+          <p id="mapCardAddress">Адрес</p>
+          <button onclick="openPlaceFromMap()" id="mapCardBtn">Подробнее</button>
         </div>
       </section>
 
       <section class="tab-content" id="tab-favorites">
-        <div class="section-title" style="padding-top: 20px;">
-          <span>Ваши места</span> <span>сохранено</span>
-        </div>
+        <div class="section-title" style="padding-top: 20px;"><span id="favTitle">Ваши места</span> <span id="favSub">сохранено</span></div>
         <div class="places-list" id="favoritesList"></div>
       </section>
 
@@ -194,6 +193,13 @@
           </div>
 
           <div class="settings-list">
+            <div class="settings-item" onclick="toggleLanguage()">
+              <div class="settings-left">
+                <div class="settings-icon" style="font-family: sans-serif;">🌐︎</div>
+                <div class="settings-text" id="lblLang">Язык приложения</div>
+              </div>
+              <div class="settings-value" id="valLang">Русский</div>
+            </div>
             <div class="settings-item" onclick="openChecklist('sos')">
               <div class="settings-left">
                 <div class="settings-icon" style="font-family: sans-serif;">✆</div>
@@ -209,53 +215,57 @@
           </div>
         </div>
       </section>
+
     </main>
 
     <nav class="bottom-nav">
       <div class="nav-item active" onclick="switchTab('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Главная</span>
+        <span id="navHome">Главная</span>
       </div>
       <div class="nav-item" onclick="switchTab('map')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span>Карта</span>
+        <span id="navMap">Карта</span>
       </div>
       <div class="nav-item" onclick="switchTab('favorites')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        <span>Избранное</span>
+        <span id="navFav">Избранное</span>
       </div>
       <div class="nav-item" onclick="switchTab('profile')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Профиль</span>
+        <span id="navProf">Профиль</span>
       </div>
     </nav>
 
     <div class="modal-overlay" id="placeModal" onclick="closeModal(event)">
       <div class="modal-content" onclick="event.stopPropagation()">
         <div class="modal-close" onclick="closeModal()">×</div>
-        <h2 class="modal-title" id="modalTitle"></h2>
-        <p class="modal-address" id="modalAddress"></p>
+        <div class="modal-title" id="modalTitle">Название</div>
+        <div class="modal-address" id="modalAddress">Адрес</div>
 
         <div class="modal-detail-row">
-          <div class="modal-detail-label">Категория</div>
-          <div class="modal-detail-value" id="modalCategory"></div>
+          <div class="modal-detail-label" id="lblModalCategory">Категория</div>
+          <div class="modal-detail-value" id="modalCategory">Категория</div>
         </div>
         <div class="modal-detail-row">
-          <div class="modal-detail-label">Оценка посетителей</div>
-          <div class="modal-detail-value" id="modalRating"></div>
+          <div class="modal-detail-label" id="lblModalRating">Рейтинг</div>
+          <div class="modal-detail-value" id="modalRating">4.8</div>
         </div>
         <div class="modal-detail-row">
-          <div class="modal-detail-label">Отдельные помещения</div>
-          <div class="modal-detail-value" id="modalClosedRooms"></div>
+          <div class="modal-detail-label" id="lblModalRooms">Закрытые комнаты</div>
+          <div class="modal-detail-value" id="modalClosedRooms">Да</div>
         </div>
         <div class="modal-detail-row">
-          <div class="modal-detail-label">Место для намаза</div>
-          <div class="modal-detail-value" id="modalPrayerSpace"></div>
+          <div class="modal-detail-label" id="lblModalPrayer">Место для намаза</div>
+          <div class="modal-detail-value" id="modalPrayerSpace">Да</div>
         </div>
         <div class="modal-detail-row">
-          <div class="modal-detail-label">Особенности</div>
-          <div class="modal-detail-value" id="modalFeatures"></div>
+          <div class="modal-detail-label" id="lblModalFeatures">Особенности</div>
+          <div class="modal-detail-value" id="modalFeatures">...</div>
         </div>
+
+        <div class="modal-links" id="modalLinks"></div>
+
         <button class="modal-fav-btn" id="modalFavBtn" onclick="toggleFavoriteFromModal()">
           Добавить в избранное
         </button>
@@ -277,9 +287,9 @@
         <div class="modal-address" id="clSub" style="margin-bottom: 16px;"></div>
 
         <div class="cl-tabs">
-          <button class="cl-tab active" data-tab="nearby" onclick="setChecklistTab('nearby')">Рядом</button>
-          <button class="cl-tab" data-tab="sos" onclick="setChecklistTab('sos')">Номера</button>
-          <button class="cl-tab" data-tab="apps" onclick="setChecklistTab('apps')">Приложения</button>
+          <button class="cl-tab active" data-tab="nearby" onclick="setChecklistTab('nearby')" id="clTabNearby">Рядом</button>
+          <button class="cl-tab" data-tab="sos" onclick="setChecklistTab('sos')" id="clTabSos">Номера</button>
+          <button class="cl-tab" data-tab="apps" onclick="setChecklistTab('apps')" id="clTabApps">Приложения</button>
         </div>
 
         <div class="cl-pane" id="clPaneNearby">

@@ -1505,3 +1505,30 @@ body {
     background: #fef2f2;
     color: #ef4444;
 }
+.settings-value {
+    font-size: 14px;
+    color: #8a99ae;
+}
+
+.modal-links {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.modal-link-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #e9f0ec;
+    color: #0d3b2e;
+    border: 1px solid #c8d6e8;
+    border-radius: 16px;
+    padding: 13px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}

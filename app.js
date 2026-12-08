@@ -1,18 +1,387 @@
-const CAT_META = {
-  Мечети: { color: "#0d3b2e" },
-  "Халяль еда": { color: "#d9822b" },
-  Супермаркеты: { color: "#2f6fd0" },
-  Аптеки: { color: "#2e9e6b" },
-  Больницы: { color: "#d64545" },
-  МФЦ: { color: "#1a8f96" },
-  Посольства: { color: "#6b5bd2" },
-  "Beauty салоны": { color: "#c9468a" },
+const translations = {
+  ru: {
+    obWelcomeTitle: "Ассаляму алейкум",
+    obWelcomeDesc:
+      "Это городской гид Muslim Moscow. Покажу, где рядом мечеть, халяльная еда и места для намаза.",
+    btnSkipOb: "Перейти в приложение",
+    obSkip: "Пропустить",
+    obTipTitle: "Вы в Москве впервые",
+    obTipDesc:
+      "Поэтому на первые 22 дня у вас будет чеклист: он поможет освоиться и покажет, где рядом мечеть, халяль-кафе и супермаркет.",
+    btnTipWhere: "Где он?",
+    fabTitle: "Чеклист",
+    fabDay: "День {n} из {total}",
+    fabTip: "Нажмите сюда, чтобы открыть чеклист",
+    clTitle: "Чеклист на первые дни",
+    clSub: "День {n} из {total}",
+    clMosque: "Ближайшая мечеть",
+    clFood: "Ближайшая халяльная еда",
+    clShop: "Ближайший супермаркет",
+    clOnMap: "На карте",
+    clProgress: "Готово: {done} из {total}",
+    clNoGeo:
+      "Не удалось определить, где вы находитесь, поэтому расстояния считаются от центра Москвы. Разрешите доступ к геолокации, и всё станет точнее.",
+    m: "м",
+    catHospitals: "Больницы",
+    catPharmacy: "Аптеки",
+    catEmbassy: "Посольства",
+    catMfc: "МФЦ",
+    lblUseful: "Номера и приложения",
+    clTitlePlain: "Полезное в Москве",
+    clSubPlain: "Что рядом, экстренные номера и нужные приложения.",
+    clTabNearby: "Рядом",
+    clTabSos: "Номера",
+    clTabApps: "Приложения",
+    clPharmacy: "Ближайшая аптека",
+    clHospital: "Ближайшая больница",
+    clMfc: "Ближайший МФЦ",
+    clEmbassy: "Ближайшее посольство",
+    clSearchMaps: "Найти в Яндекс Картах",
+    clOpenMaps: "Открыть",
+    linkYandex: "Яндекс Карты",
+    link2gis: "2ГИС",
+    sos112Name: "Единый номер экстренных служб",
+    sos112Desc: "Полиция, скорая, МЧС. Операторы часто говорят по-английски.",
+    sosCityName: "Справочная служба Правительства Москвы",
+    sosCityDesc: "Помощь по городским вопросам и документам.",
+    btnPersonalize: "Настроить под себя",
+
+    obVisitTitle: "Вы впервые в Москве?",
+    btnFirstVisit: "Да, приехал(а) впервые",
+    btnFrequentVisit: "Нет, уже был(а) / живу здесь",
+
+    obGenderTitle: "Подберём места для вас",
+    obGenderDesc:
+      "Укажите ваш пол, чтобы мы могли показывать подходящие места и услуги.",
+    btnMale: "Мужчина",
+    btnFemale: "Женщина",
+    btnNext: "Продолжить",
+    btnFinish: "Готово",
+
+    greetTitle: "Ассаляму алейкум!",
+    greetSubtitle: "Ваш помощник в Москве",
+    searchPlaceholder: "Найти место или ввести адрес...",
+    openMapLabel: "Посмотреть все места на карте",
+
+    catAll: "Все",
+    lblPrayer: "Ближайший намаз",
+    lblWeather: "Сейчас в Москве",
+    lblMosque: "Ближайшая мечеть",
+
+    recTitle: "Рекомендуемые",
+    recSub: "рядом",
+    hintText: "Нажмите на место, чтобы посмотреть подробности.",
+
+    favTitle: "Сохранённые места",
+    favSub: "в избранном",
+    emptyFavTitle: "Здесь пока ничего нет",
+    emptyFavText:
+      "Понравилось какое-то место? Нажмите на сердечко, и оно появится здесь.",
+    notFound: "По вашему запросу ничего не нашлось",
+
+    navHome: "Главная",
+    navMap: "Карта",
+    navFav: "Избранное",
+    navProf: "Профиль",
+
+    profileName: "Гость",
+    statusTourist: "Гость Москвы",
+    statusLocal: "Житель Москвы",
+    lblFavCount: "Сохранено мест",
+    lblDaysCount: "В Москве",
+    lblDaysCountLocal: "Вы здесь дома",
+    lblLang: "Язык приложения",
+    valLang: "Русский",
+    lblReset: "Пройти анкету заново",
+    confirmReset:
+      "Хотите пройти анкету заново? Ваши настройки и прогресс будут сброшены.",
+
+    creditsAbout: "О проекте: ",
+    creditsLink: "UX-исследование и дизайн кейса",
+    creditsAuthor: "Создатель: ",
+    creditsAuthorName: "Марианна Сумина (Marianna Sumina)",
+
+    lblModalCategory: "Категория",
+    lblModalRating: "Оценка посетителей",
+    lblModalRooms: "Отдельные помещения",
+    lblModalPrayer: "Место для намаза",
+    lblModalFeatures: "Особенности",
+    yes: "Есть",
+    no: "Нет",
+    addFav: "Сохранить в избранное",
+    inFav: "Уже в избранном",
+    mapBtn: "Подробнее",
+
+    catMosques: "Мечети",
+    catFood: "Рестораны",
+    catShops: "Магазины",
+    catBeauty: "Салоны красоты",
+
+    loading: "Загружаем...",
+    error: "Что-то пошло не так",
+    km: "км",
+
+    weatherClear: "ясно",
+    weatherCloudy: "облачно",
+    weatherRain: "дождь",
+    weatherSnow: "снег",
+  },
+
+  en: {
+    obWelcomeTitle: "Assalamu alaikum",
+    obWelcomeDesc:
+      "This is Muslim Moscow, a city guide. I'll show you nearby mosques, halal food and places to pray.",
+    btnSkipOb: "Go to the app",
+    obSkip: "Skip",
+    obTipTitle: "It's your first time in Moscow",
+    obTipDesc:
+      "So for your first 22 days you'll have a checklist: it helps you settle in and shows the nearest mosque, halal food and supermarket.",
+    btnTipWhere: "Where is it?",
+    fabTitle: "Checklist",
+    fabDay: "Day {n} of {total}",
+    fabTip: "Tap here to open your checklist",
+    clTitle: "Your first-days checklist",
+    clSub: "Day {n} of {total}",
+    clMosque: "Nearest mosque",
+    clFood: "Nearest halal food",
+    clShop: "Nearest supermarket",
+    clOnMap: "On map",
+    clProgress: "Done: {done} of {total}",
+    clNoGeo:
+      "We couldn't get your location, so distances are measured from central Moscow. Allow location access for more accurate results.",
+    m: "m",
+    catHospitals: "Hospitals",
+    catPharmacy: "Pharmacies",
+    catEmbassy: "Embassies",
+    catMfc: "Gov. services",
+    lblUseful: "Numbers & apps",
+    clTitlePlain: "Useful in Moscow",
+    clSubPlain: "What's nearby, emergency numbers and handy apps.",
+    clTabNearby: "Nearby",
+    clTabSos: "Numbers",
+    clTabApps: "Apps",
+    clPharmacy: "Nearest pharmacy",
+    clHospital: "Nearest hospital",
+    clMfc: "Nearest MFC (gov. services)",
+    clEmbassy: "Nearest embassy",
+    clSearchMaps: "Find in Yandex Maps",
+    clOpenMaps: "Open",
+    linkYandex: "Yandex Maps",
+    link2gis: "2GIS",
+    sos112Name: "Unified emergency number",
+    sos112Desc:
+      "Police, ambulance, rescue service. Operators often speak English.",
+    sosCityName: "Moscow Government hotline",
+    sosCityDesc: "Help with city services and paperwork.",
+    btnPersonalize: "Set it up for me",
+
+    obVisitTitle: "Is this your first time in Moscow?",
+    btnFirstVisit: "Yes, it's my first visit",
+    btnFrequentVisit: "No, I've been here before / I live here",
+
+    obGenderTitle: "Let's find the right places for you",
+    obGenderDesc:
+      "Tell us your gender so we can show you places and services that suit your needs.",
+    btnMale: "Male",
+    btnFemale: "Female",
+    btnNext: "Continue",
+    btnFinish: "Done",
+
+    greetTitle: "Assalamu alaikum!",
+    greetSubtitle: "Your guide to Moscow",
+    searchPlaceholder: "Search for a place or enter an address...",
+    openMapLabel: "Explore all places on the map",
+
+    catAll: "All",
+    lblPrayer: "Next prayer",
+    lblWeather: "Moscow weather",
+    lblMosque: "Nearest mosque",
+
+    recTitle: "Places nearby",
+    recSub: "See all",
+    hintText: "Tap a place to see more details.",
+
+    favTitle: "Saved places",
+    favSub: "saved",
+    emptyFavTitle: "Nothing here yet",
+    emptyFavText: "Found a place you like? Tap the heart to save it here.",
+    notFound: "No places found",
+
+    navHome: "Home",
+    navMap: "Map",
+    navFav: "Favorites",
+    navProf: "Profile",
+
+    profileName: "Guest",
+    statusTourist: "Visiting Moscow",
+    statusLocal: "Moscow resident",
+    lblFavCount: "Places saved",
+    lblDaysCount: "In Moscow",
+    lblDaysCountLocal: "Right at home",
+    lblLang: "App language",
+    valLang: "English",
+    lblReset: "Update my answers",
+    confirmReset:
+      "Would you like to start the questionnaire again? Your settings and progress will be reset.",
+
+    creditsAbout: "About the project: ",
+    creditsLink: "UX research & design case study",
+    creditsAuthor: "Creator: ",
+    creditsAuthorName: "Marianna Sumina (Марианна Сумина)",
+
+    lblModalCategory: "Category",
+    lblModalRating: "Visitor rating",
+    lblModalRooms: "Separate rooms",
+    lblModalPrayer: "Prayer space",
+    lblModalFeatures: "Available facilities",
+    yes: "Available",
+    no: "Not available",
+    addFav: "Save to favorites",
+    inFav: "Saved to favorites",
+    mapBtn: "View details",
+
+    catMosques: "Mosques",
+    catFood: "Restaurants",
+    catShops: "Grocery stores",
+    catBeauty: "Beauty salons",
+
+    loading: "Loading...",
+    error: "Something went wrong",
+    km: "km",
+
+    weatherClear: "clear",
+    weatherCloudy: "cloudy",
+    weatherRain: "rainy",
+    weatherSnow: "snowy",
+  },
 };
+
+const CAT_META = {
+  Мечети: { key: "catMosques", color: "#0d3b2e", img: "imgs/mosque.jpeg" },
+  "Халяль еда": { key: "catFood", color: "#d9822b", img: "imgs/food.jpeg" },
+  Супермаркеты: { key: "catShops", color: "#2f6fd0", img: "imgs/shops.jpeg" },
+  Аптеки: { key: "catPharmacy", color: "#2e9e6b", img: "imgs/apteka.jpg" },
+  Больницы: {
+    key: "catHospitals",
+    color: "#d64545",
+    img: "imgs/hospital.jpeg",
+  },
+  МФЦ: { key: "catMfc", color: "#1a8f96", img: "imgs/mfc.jpg" },
+  Посольства: { key: "catEmbassy", color: "#6b5bd2" },
+  "Beauty салоны": { key: "catBeauty", color: "#c9468a" },
+};
+
+function catLabel(cat) {
+  const m = CAT_META[cat];
+  return m ? t(m.key) : cat;
+}
 
 function hasCoords(p) {
   return typeof p.lat === "number" && typeof p.lng === "number";
 }
 
+function detectDeviceLang() {
+  const langs =
+    navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || "en"];
+  return String(langs[0]).toLowerCase().startsWith("ru") ? "ru" : "en";
+}
+
+let currentLang =
+  localStorage.getItem("muslim_lang_manual") === "1"
+    ? localStorage.getItem("muslim_lang") || detectDeviceLang()
+    : detectDeviceLang();
+document.documentElement.lang = currentLang;
+
+function t(key) {
+  return translations[currentLang][key] || key;
+}
+
+function applyLanguage() {
+  document.getElementById("obWelcomeTitle").textContent = t("obWelcomeTitle");
+  document.getElementById("obWelcomeDesc").textContent = t("obWelcomeDesc");
+  document.getElementById("btnSkipOb").textContent = t("btnSkipOb");
+  document.getElementById("obSkip").textContent = t("obSkip");
+  document.getElementById("obTipTitle").textContent = t("obTipTitle");
+  document.getElementById("obTipDesc").textContent = t("obTipDesc");
+  document.getElementById("btnTipWhere").textContent = t("btnTipWhere");
+  document.getElementById("fabTitle").textContent = t("fabTitle");
+  document.getElementById("fabTip").textContent = t("fabTip");
+  document.getElementById("clTitle").textContent = t("clTitle");
+  document.getElementById("btnPersonalize").textContent = t("btnPersonalize");
+  document.getElementById("obVisitTitle").textContent = t("obVisitTitle");
+  document.getElementById("btnFirstVisit").textContent = t("btnFirstVisit");
+  document.getElementById("btnFrequentVisit").textContent =
+    t("btnFrequentVisit");
+  document.getElementById("obGenderTitle").textContent = t("obGenderTitle");
+  document.getElementById("obGenderDesc").textContent = t("obGenderDesc");
+  document.getElementById("btnMale").textContent = t("btnMale");
+  document.getElementById("btnFemale").textContent = t("btnFemale");
+
+  document.getElementById("greetTitle").textContent = t("greetTitle");
+  document.getElementById("greetSubtitle").textContent = t("greetSubtitle");
+  document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+  document.getElementById("openMapLabel").textContent = t("openMapLabel");
+  document.getElementById("lblPrayer").textContent = t("lblPrayer");
+  document.getElementById("lblWeather").textContent = t("lblWeather");
+  document.getElementById("lblMosque").textContent = t("lblMosque");
+  document.getElementById("recTitle").textContent = t("recTitle");
+  document.getElementById("hintText").textContent = t("hintText");
+
+  document.getElementById("favTitle").textContent = t("favTitle");
+  document.getElementById("favSub").textContent = t("favSub");
+
+  document.getElementById("lblFavCount").textContent = t("lblFavCount");
+  document.getElementById("lblLang").textContent = t("lblLang");
+  document.getElementById("valLang").textContent = t("valLang");
+  document.getElementById("lblReset").textContent = t("lblReset");
+  updateProfileUI();
+
+  document.getElementById("navHome").textContent = t("navHome");
+  document.getElementById("navMap").textContent = t("navMap");
+  document.getElementById("navFav").textContent = t("navFav");
+  document.getElementById("navProf").textContent = t("navProf");
+
+  document.getElementById("lblModalCategory").textContent =
+    t("lblModalCategory");
+  document.getElementById("lblModalRating").textContent = t("lblModalRating");
+  document.getElementById("lblModalRooms").textContent = t("lblModalRooms");
+  document.getElementById("lblModalPrayer").textContent = t("lblModalPrayer");
+  document.getElementById("lblModalFeatures").textContent =
+    t("lblModalFeatures");
+  document.getElementById("mapCardBtn").textContent = t("mapBtn");
+
+  document
+    .querySelectorAll(
+      "#homeFilters .filter-btn, #mapOverlayFilters .filter-btn",
+    )
+    .forEach((btn) => {
+      const f = btn.dataset.filter;
+      btn.textContent = f === "Все" ? t("catAll") : catLabel(f);
+    });
+  document.getElementById("lblUseful").textContent = t("lblUseful");
+  document.getElementById("clTabNearby").textContent = t("clTabNearby");
+  document.getElementById("clTabSos").textContent = t("clTabSos");
+  document.getElementById("clTabApps").textContent = t("clTabApps");
+
+  updateView();
+  updateLiveDataText();
+  updateGenderVisibility();
+  renderChecklist();
+  updateChecklistFab();
+}
+
+window.toggleLanguage = function () {
+  currentLang = currentLang === "ru" ? "en" : "ru";
+  localStorage.setItem("muslim_lang", currentLang);
+  localStorage.setItem("muslim_lang_manual", "1");
+  document.documentElement.lang = currentLang;
+  applyLanguage();
+};
+
+const onboardingScreen = document.getElementById("onboardingScreen");
+const appContent = document.getElementById("appContent");
 let userData = {
   visit: null,
   gender: null,
@@ -21,22 +390,6 @@ let userData = {
   checklist: {},
 };
 const CHECKLIST_DAYS = 22;
-
-const onboardingScreen = document.getElementById("onboardingScreen");
-const appContent = document.getElementById("appContent");
-
-function persistUser() {
-  localStorage.setItem("muslim_app_user", JSON.stringify(userData));
-}
-
-function startChecklistClock() {
-  if (!userData.startDate) userData.startDate = Date.now();
-}
-
-function getChecklistDay() {
-  if (!userData.startDate) return null;
-  return Math.floor((Date.now() - userData.startDate) / 86400000) + 1;
-}
 
 function playStep(id) {
   document
@@ -52,6 +405,19 @@ window.nextOnboardingStep = function (currentId, nextId) {
   cur.classList.add("leaving");
   setTimeout(() => playStep(nextId), 260);
 };
+
+function persistUser() {
+  localStorage.setItem("muslim_app_user", JSON.stringify(userData));
+}
+
+function startChecklistClock() {
+  if (!userData.startDate) userData.startDate = Date.now();
+}
+
+function getChecklistDay() {
+  if (!userData.startDate) return null;
+  return Math.floor((Date.now() - userData.startDate) / 86400000) + 1;
+}
 
 window.selectOption = function (btn, type) {
   const parent = btn.parentElement;
@@ -110,30 +476,6 @@ function checkUserData() {
   }
 }
 
-let favorites = JSON.parse(localStorage.getItem("muslim_favorites")) || [];
-
-function saveFavorites() {
-  localStorage.setItem("muslim_favorites", JSON.stringify(favorites));
-}
-
-function toggleFavorite(id) {
-  if (favorites.includes(id)) {
-    favorites = favorites.filter((favId) => favId !== id);
-  } else {
-    favorites.push(id);
-  }
-  saveFavorites();
-  updateView();
-  updateModalFavBtn();
-  updateProfileUI();
-  if (typeof updateMapMarkers === "function") updateMapMarkers();
-  if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
-}
-
-window.toggleFavoriteFromModal = function () {
-  if (currentModalPlaceId) toggleFavorite(currentModalPlaceId);
-};
-
 function updateChecklistFab() {
   const fab = document.getElementById("checklistFab");
   if (!fab) return;
@@ -145,8 +487,9 @@ function updateChecklistFab() {
     onboardingScreen.classList.contains("hidden");
 
   if (visible) {
-    document.getElementById("fabDay").textContent =
-      `День ${day} из ${CHECKLIST_DAYS}`;
+    document.getElementById("fabDay").textContent = t("fabDay")
+      .replace("{n}", day)
+      .replace("{total}", CHECKLIST_DAYS);
   }
   fab.classList.toggle("hidden", !visible);
 }
@@ -167,41 +510,16 @@ function stopSpotlight() {
 }
 
 const CHECKLIST_ITEMS = [
-  { key: "mosque", cat: "Мечети", label: "Ближайшая мечеть", query: "мечеть" },
-  {
-    key: "food",
-    cat: "Халяль еда",
-    label: "Ближайшая халяльная еда",
-    query: "халяль",
-  },
-  {
-    key: "shop",
-    cat: "Супермаркеты",
-    label: "Ближайший супермаркет",
-    query: "супермаркет",
-  },
-  {
-    key: "pharmacy",
-    cat: "Аптеки",
-    label: "Ближайшая аптека",
-    query: "аптека",
-  },
-  {
-    key: "hospital",
-    cat: "Больницы",
-    label: "Ближайшая больница",
-    query: "больница",
-  },
-  {
-    key: "mfc",
-    cat: "МФЦ",
-    label: "Ближайший МФЦ",
-    query: "МФЦ Мои документы",
-  },
+  { key: "mosque", cat: "Мечети", label: "clMosque", query: "мечеть" },
+  { key: "food", cat: "Халяль еда", label: "clFood", query: "халяль" },
+  { key: "shop", cat: "Супермаркеты", label: "clShop", query: "супермаркет" },
+  { key: "pharmacy", cat: "Аптеки", label: "clPharmacy", query: "аптека" },
+  { key: "hospital", cat: "Больницы", label: "clHospital", query: "больница" },
+  { key: "mfc", cat: "МФЦ", label: "clMfc", query: "МФЦ Мои документы" },
   {
     key: "embassy",
     cat: "Посольства",
-    label: "Ближайшее посольство",
+    label: "clEmbassy",
     query: "посольство",
   },
 ];
@@ -211,61 +529,71 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Карты",
     url: "https://yandex.ru/maps",
-    desc: "Карты и навигация",
+    ru: "Карты и навигация",
+    en: "Maps and navigation",
   },
   {
     letter: "2",
     name: "2ГИС",
     url: "https://2gis.ru/moscow",
-    desc: "Карта города, места и маршруты",
+    ru: "Карта города, места и маршруты",
+    en: "City map, places and routes",
   },
   {
     letter: "Я",
     name: "Яндекс Go",
     url: "https://go.yandex/",
-    desc: "Такси и поездки",
+    ru: "Такси и поездки",
+    en: "Taxi and rides",
   },
   {
     letter: "М",
     name: "Метро Москвы",
     url: "https://www.mosmetro.ru",
-    desc: "Схема метро и маршруты",
+    ru: "Схема метро и маршруты",
+    en: "Metro map and routes",
   },
   {
     letter: "D",
     name: "Delivery Club",
     url: "https://www.delivery-club.ru",
-    desc: "Доставка еды и продуктов",
+    ru: "Доставка еды и продуктов",
+    en: "Food and grocery delivery",
   },
   {
     letter: "Я",
     name: "Яндекс Еда",
     url: "https://eda.yandex.ru",
-    desc: "Доставка из ресторанов",
+    ru: "Доставка из ресторанов",
+    en: "Restaurant delivery",
   },
   {
     letter: "Я",
     name: "Яндекс Лавка",
     url: "https://lavka.yandex.ru",
-    desc: "Продукты за несколько минут",
+    ru: "Продукты за несколько минут",
+    en: "Groceries in minutes",
   },
   {
     letter: "Г",
     name: "Госуслуги",
     url: "https://www.gosuslugi.ru",
-    desc: "Документы и государственные услуги",
+    ru: "Документы и государственные услуги",
+    en: "Documents and government services",
   },
   {
     letter: "M",
     name: "Mos.ru",
     url: "https://www.mos.ru",
-    desc: "Городские услуги Москвы",
+    ru: "Городские услуги Москвы",
+    en: "Moscow city services",
   },
   {
     letter: "Я",
     name: "Яндекс Переводчик",
     url: "https://translate.yandex.ru",
-    desc: "Перевод текста и фото",
+    ru: "Перевод текста и фото",
+    en: "Text and photo translation",
   },
 ];
 
@@ -296,7 +624,9 @@ function nearestPlace(cat) {
 }
 
 function formatDistance(km) {
-  return km < 1 ? Math.round(km * 1000) + " м" : km.toFixed(1) + " км";
+  return km < 1
+    ? Math.round(km * 1000) + " " + t("m")
+    : km.toFixed(1) + " " + t("km");
 }
 
 function isChecklistActive() {
@@ -309,13 +639,13 @@ function renderChecklist() {
   if (!list) return;
 
   if (isChecklistActive()) {
-    document.getElementById("clTitle").textContent = "Чеклист на первые дни";
-    document.getElementById("clSub").textContent =
-      `День ${Math.min(getChecklistDay(), CHECKLIST_DAYS)} из ${CHECKLIST_DAYS}`;
+    document.getElementById("clTitle").textContent = t("clTitle");
+    document.getElementById("clSub").textContent = t("clSub")
+      .replace("{n}", Math.min(getChecklistDay(), CHECKLIST_DAYS))
+      .replace("{total}", CHECKLIST_DAYS);
   } else {
-    document.getElementById("clTitle").textContent = "Полезное в Москве";
-    document.getElementById("clSub").textContent =
-      "Что рядом, экстренные номера и нужные приложения.";
+    document.getElementById("clTitle").textContent = t("clTitlePlain");
+    document.getElementById("clSub").textContent = t("clSubPlain");
   }
 
   const done = userData.checklist || {};
@@ -328,19 +658,22 @@ function renderChecklist() {
 
     let name, dist, action;
     if (found) {
-      name = found.place.name;
+      name =
+        currentLang === "en" && found.place.nameEn
+          ? found.place.nameEn
+          : found.place.name;
       dist = formatDistance(found.dist);
-      action = `<button class="cl-go" onclick="showOnMap(${found.place.id})">${PIN_SMALL_SVG}На карте</button>`;
+      action = `<button class="cl-go" onclick="showOnMap(${found.place.id})">${PIN_SMALL_SVG}${t("clOnMap")}</button>`;
     } else {
-      name = "Найти в Яндекс Картах";
+      name = t("clSearchMaps");
       dist = "";
-      action = `<a class="cl-go" href="https://yandex.ru/maps/?text=${encodeURIComponent(item.query)}" target="_blank" rel="noopener">${PIN_SMALL_SVG}Открыть</a>`;
+      action = `<a class="cl-go" href="https://yandex.ru/maps/?text=${encodeURIComponent(item.query)}" target="_blank" rel="noopener">${PIN_SMALL_SVG}${t("clOpenMaps")}</a>`;
     }
 
     return `<div class="cl-item ${isDone ? "done" : ""}">
       <button class="cl-check" onclick="toggleChecklistItem('${item.key}')">✓</button>
       <div class="cl-info">
-        <div class="cl-label">${item.label}</div>
+        <div class="cl-label">${t(item.label)}</div>
         <div class="cl-name">${name}</div>
         <div class="cl-dist">${dist}</div>
       </div>
@@ -350,26 +683,27 @@ function renderChecklist() {
 
   document.getElementById("clBar").style.width =
     (doneCount / CHECKLIST_ITEMS.length) * 100 + "%";
-  document.getElementById("clProgressLabel").textContent =
-    `Готово: ${doneCount} из ${CHECKLIST_ITEMS.length}`;
+  document.getElementById("clProgressLabel").textContent = t("clProgress")
+    .replace("{done}", doneCount)
+    .replace("{total}", CHECKLIST_ITEMS.length);
   document.getElementById("clHint").textContent = userLocationReal
     ? ""
-    : "Не удалось определить, где вы находитесь, поэтому расстояния считаются от центра Москвы. Разрешите доступ к геолокации, и всё станет точнее.";
+    : t("clNoGeo");
 
   document.getElementById("clPaneSos").innerHTML = `
     <a class="sos-card urgent" href="tel:112">
       <div class="sos-number">112</div>
       <div class="sos-text">
-        <div class="sos-name">Единый номер экстренных служб</div>
-        <div class="sos-desc">Полиция, скорая, МЧС. Операторы часто говорят по-английски.</div>
+        <div class="sos-name">${t("sos112Name")}</div>
+        <div class="sos-desc">${t("sos112Desc")}</div>
       </div>
       <div class="sos-call">${PHONE_SVG}</div>
     </a>
     <a class="sos-card info" href="tel:+74957777777">
       <div class="sos-number">+7 (495)<br>777-77-77</div>
       <div class="sos-text">
-        <div class="sos-name">Справочная служба Правительства Москвы</div>
-        <div class="sos-desc">Помощь по городским вопросам и документам.</div>
+        <div class="sos-name">${t("sosCityName")}</div>
+        <div class="sos-desc">${t("sosCityDesc")}</div>
       </div>
       <div class="sos-call">${PHONE_SVG}</div>
     </a>`;
@@ -381,7 +715,7 @@ function renderChecklist() {
       <div class="app-tile">${app.letter}</div>
       <div>
         <div class="app-name">${app.name}</div>
-        <div class="app-desc">${app.desc}</div>
+        <div class="app-desc">${app[currentLang] || app.ru}</div>
       </div>
       <div class="app-open">↗</div>
     </a>`,
@@ -429,15 +763,29 @@ window.showOnMap = function (id) {
   }, 250);
 };
 
+let favorites = JSON.parse(localStorage.getItem("muslim_favorites")) || [];
+
+function saveFavorites() {
+  localStorage.setItem("muslim_favorites", JSON.stringify(favorites));
+}
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((favId) => favId !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveFavorites();
+  updateView();
+  updateModalFavBtn();
+  updateProfileUI();
+  if (typeof updateMapMarkers === "function") updateMapMarkers();
+  if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
+}
+
 const placesList = document.getElementById("placesList");
 const favoritesList = document.getElementById("favoritesList");
 const searchInput = document.getElementById("searchInput");
-const searchDropdown = document.getElementById("searchDropdown");
-const placeModal = document.getElementById("placeModal");
-
-let currentFilter = "Все";
-let currentSearch = "";
-let currentMapFilter = "Все";
 
 function renderPlaces(placesArray, container, showCategoryBadge) {
   container.innerHTML = "";
@@ -451,9 +799,9 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
 
   if (filteredByGender.length === 0) {
     if (container === favoritesList) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">♡</div><h3>Здесь пока ничего нет</h3><p>Понравилось какое-то место? Нажмите на сердечко, и оно появится здесь.</p></div>`;
+      container.innerHTML = `<div class="empty-state"><div class="icon">♡</div><h3>${t("emptyFavTitle")}</h3><p>${t("emptyFavText")}</p></div>`;
     } else {
-      container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">По вашему запросу ничего не нашлось</p>`;
+      container.innerHTML = `<p style="text-align:center; color:#8a99ae; padding: 20px;">${t("notFound")}</p>`;
     }
     return;
   }
@@ -463,58 +811,30 @@ function renderPlaces(placesArray, container, showCategoryBadge) {
     const card = document.createElement("div");
     card.className = "place-card";
 
+    const displayName =
+      currentLang === "en" && place.nameEn ? place.nameEn : place.name;
+    const displayAddress =
+      currentLang === "en" && place.addressEn ? place.addressEn : place.address;
     const badge =
       showCategoryBadge && place.category
-        ? `<div class="place-cat-badge" style="--cat-color:${(CAT_META[place.category] || {}).color || "#0d3b2e"}">${place.category}</div>`
+        ? `<div class="place-cat-badge" style="--cat-color:${(CAT_META[place.category] || {}).color || "#0d3b2e"}">${catLabel(place.category)}</div>`
         : "";
 
     card.innerHTML = `
-      <div class="place-info" onclick="openPlaceDetails(${place.id})">
-        ${badge}
-        <h3>${place.name}</h3>
-        <p>${place.address}</p>
-      </div>
-      <div class="place-actions">
-        ${place.hasClosedRooms ? `<div class="place-badge">Есть комнаты</div>` : ""}
-        <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${place.id}); event.stopPropagation();">
-          ${isFav ? "♥" : "♡"}
-        </button>
-      </div>
-    `;
+            <div class="place-info" onclick="openPlaceDetails(${place.id})">
+                ${badge}
+                <h3>${displayName}</h3>
+                <p>${displayAddress}</p>
+            </div>
+            <div class="place-actions">
+                ${place.hasClosedRooms ? `<div class="place-badge">${currentLang === "ru" ? "Есть комнаты" : "Has rooms"}</div>` : ""}
+                <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${place.id}); event.stopPropagation();">
+                    ${isFav ? "♥" : "♡"}
+                </button>
+            </div>
+        `;
     container.appendChild(card);
   });
-}
-
-function getFilteredPlaces() {
-  let filtered = placesData;
-
-  if (userData.gender === "male") {
-    filtered = filtered.filter((p) => p.category !== "Beauty салоны");
-  }
-
-  if (currentFilter !== "Все") {
-    filtered = filtered.filter((p) => p.category === currentFilter);
-  }
-
-  if (currentSearch.trim() !== "") {
-    const query = currentSearch.toLowerCase();
-    filtered = filtered.filter(
-      (p) =>
-        p.name.toLowerCase().includes(query) ||
-        p.address.toLowerCase().includes(query),
-    );
-  }
-  return filtered;
-}
-
-function updateView() {
-  const filtered = getFilteredPlaces();
-  const showAll = currentFilter !== "Все" || currentSearch.trim() !== "";
-  const mixed = currentFilter === "Все" && currentSearch.trim() === "";
-  renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList, mixed);
-
-  const favPlaces = placesData.filter((p) => favorites.includes(p.id));
-  renderPlaces(favPlaces, favoritesList, false);
 }
 
 function updateGenderVisibility() {
@@ -532,6 +852,42 @@ function updateGenderVisibility() {
   updateView();
 }
 
+let currentFilter = "Все";
+let currentSearch = "";
+
+function getFilteredPlaces() {
+  let filtered = placesData;
+
+  if (userData.gender === "male") {
+    filtered = filtered.filter((p) => p.category !== "Beauty салоны");
+  }
+
+  if (currentFilter !== "Все")
+    filtered = filtered.filter((p) => p.category === currentFilter);
+
+  if (currentSearch.trim() !== "") {
+    const query = currentSearch.toLowerCase();
+    filtered = filtered.filter(
+      (p) =>
+        p.name.toLowerCase().includes(query) ||
+        p.address.toLowerCase().includes(query) ||
+        (p.nameEn && p.nameEn.toLowerCase().includes(query)) ||
+        (p.addressEn && p.addressEn.toLowerCase().includes(query)),
+    );
+  }
+  return filtered;
+}
+
+function updateView() {
+  const filtered = getFilteredPlaces();
+  const showAll = currentFilter !== "Все" || currentSearch.trim() !== "";
+  const mixed = currentFilter === "Все" && currentSearch.trim() === "";
+  renderPlaces(showAll ? filtered : filtered.slice(0, 10), placesList, mixed);
+
+  const favPlaces = placesData.filter((p) => favorites.includes(p.id));
+  renderPlaces(favPlaces, favoritesList, false);
+}
+
 function syncFilterButtons(filter) {
   document
     .querySelectorAll(
@@ -546,10 +902,12 @@ document.querySelectorAll("#homeFilters .filter-btn").forEach((btn) => {
     currentMapFilter = currentFilter;
     syncFilterButtons(currentFilter);
     updateView();
-    updateMapMarkers();
-    updateHomeMapMarkers();
+    if (typeof updateHomeMapMarkers === "function") updateHomeMapMarkers();
+    if (typeof updateMapMarkers === "function") updateMapMarkers();
   });
 });
+
+const searchDropdown = document.getElementById("searchDropdown");
 
 searchInput.addEventListener("input", (e) => {
   const query = e.target.value.toLowerCase().trim();
@@ -561,11 +919,17 @@ searchInput.addEventListener("input", (e) => {
     return;
   }
 
-  let results = placesData.filter(
-    (p) =>
+  let results = placesData.filter((p) => {
+    const name = currentLang === "en" && p.nameEn ? p.nameEn : p.name;
+    const address =
+      currentLang === "en" && p.addressEn ? p.addressEn : p.address;
+    return (
+      name.toLowerCase().includes(query) ||
+      address.toLowerCase().includes(query) ||
       p.name.toLowerCase().includes(query) ||
-      p.address.toLowerCase().includes(query),
-  );
+      p.address.toLowerCase().includes(query)
+    );
+  });
 
   if (userData.gender === "male") {
     results = results.filter((p) => p.category !== "Beauty салоны");
@@ -575,18 +939,24 @@ searchInput.addEventListener("input", (e) => {
 
   if (results.length > 0) {
     searchDropdown.innerHTML = results
-      .map(
-        (place) => `
-          <div class="search-result-item" onclick="selectSearchResult(${place.id})">
-            <h4>${place.name}</h4>
-            <p>${place.address}</p>
-          </div>
-        `,
-      )
+      .map((place) => {
+        const name =
+          currentLang === "en" && place.nameEn ? place.nameEn : place.name;
+        const address =
+          currentLang === "en" && place.addressEn
+            ? place.addressEn
+            : place.address;
+        return `
+                <div class="search-result-item" onclick="selectSearchResult(${place.id})">
+                    <h4>${name}</h4>
+                    <p>${address}</p>
+                </div>
+            `;
+      })
       .join("");
     searchDropdown.classList.add("active");
   } else {
-    searchDropdown.innerHTML = `<div class="search-result-empty">По вашему запросу ничего не нашлось</div>`;
+    searchDropdown.innerHTML = `<div class="search-result-empty">${t("notFound")}</div>`;
     searchDropdown.classList.add("active");
   }
 });
@@ -633,7 +1003,46 @@ window.switchTab = function (tabName) {
 
 let map, homeMap;
 let markersLayer, homeMarkersLayer;
+let currentMapFilter = "Все";
 let activeMapPlaceId = null;
+
+function initMaps() {
+  if (typeof map !== "undefined" && map) return;
+  map = L.map("map", { zoomControl: false }).setView([55.7558, 37.6173], 11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "",
+    maxZoom: 19,
+  }).addTo(map);
+  markersLayer = L.layerGroup().addTo(map);
+
+  homeMap = L.map("homeMap", {
+    zoomControl: false,
+    attributionControl: false,
+    dragging: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+  }).setView([55.7558, 37.6173], 11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "",
+    maxZoom: 19,
+  }).addTo(homeMap);
+  homeMarkersLayer = L.layerGroup().addTo(homeMap);
+
+  updateMapMarkers();
+  updateHomeMapMarkers();
+
+  document.querySelectorAll("#mapOverlayFilters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      currentMapFilter = e.currentTarget.dataset.filter;
+      currentFilter = currentMapFilter;
+      syncFilterButtons(currentMapFilter);
+      updateMapMarkers();
+      updateHomeMapMarkers();
+      updateView();
+      closeMapCard();
+    });
+  });
+}
 
 function pinGlyph(category, color, stroke) {
   const common = `fill="none" stroke="${color}" stroke-width="${stroke || 1.8}" stroke-linecap="round" stroke-linejoin="round"`;
@@ -676,53 +1085,20 @@ function createMarkerIcon(place) {
 
 function selectMapPlace(place) {
   activeMapPlaceId = place.id;
-  document.getElementById("mapCardTitle").textContent = place.name;
-  document.getElementById("mapCardAddress").textContent = place.address;
+  const displayName =
+    currentLang === "en" && place.nameEn ? place.nameEn : place.name;
+  const displayAddress =
+    currentLang === "en" && place.addressEn ? place.addressEn : place.address;
+  document.getElementById("mapCardTitle").textContent = displayName;
+  document.getElementById("mapCardAddress").textContent = displayAddress;
   document.getElementById("mapBottomCard").style.display = "block";
   map.flyTo([place.lat, place.lng], 14, { duration: 0.5 });
-}
-
-function initMaps() {
-  if (typeof map !== "undefined" && map) return;
-  map = L.map("map", { zoomControl: false }).setView([55.7558, 37.6173], 11);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "",
-    maxZoom: 19,
-  }).addTo(map);
-  markersLayer = L.layerGroup().addTo(map);
-
-  homeMap = L.map("homeMap", {
-    zoomControl: false,
-    attributionControl: false,
-    dragging: false,
-    scrollWheelZoom: false,
-    doubleClickZoom: false,
-  }).setView([55.7558, 37.6173], 11);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "",
-    maxZoom: 19,
-  }).addTo(homeMap);
-  homeMarkersLayer = L.layerGroup().addTo(homeMap);
-
-  updateMapMarkers();
-  updateHomeMapMarkers();
-
-  document.querySelectorAll("#mapOverlayFilters .filter-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      currentMapFilter = e.currentTarget.dataset.filter;
-      currentFilter = currentMapFilter;
-      syncFilterButtons(currentMapFilter);
-      updateMapMarkers();
-      updateHomeMapMarkers();
-      updateView();
-      closeMapCard();
-    });
-  });
 }
 
 function updateMapMarkers() {
   if (!markersLayer) return;
   markersLayer.clearLayers();
+  if (typeof placesData === "undefined") return;
 
   let baseData = placesData;
   if (userData.gender === "male") {
@@ -745,6 +1121,7 @@ function updateMapMarkers() {
 function updateHomeMapMarkers() {
   if (!homeMarkersLayer) return;
   homeMarkersLayer.clearLayers();
+  if (typeof placesData === "undefined") return;
 
   let baseData = placesData;
   if (userData.gender === "male") {
@@ -752,9 +1129,8 @@ function updateHomeMapMarkers() {
   }
 
   let filtered = baseData;
-  if (currentFilter !== "Все") {
+  if (currentFilter !== "Все")
     filtered = filtered.filter((p) => p.category === currentFilter);
-  }
 
   filtered
     .filter(hasCoords)
@@ -775,6 +1151,7 @@ window.openPlaceFromMap = function () {
   if (activeMapPlaceId) openPlaceDetails(activeMapPlaceId);
 };
 
+const placeModal = document.getElementById("placeModal");
 let currentModalPlaceId = null;
 
 window.openPlaceDetails = function (id) {
@@ -782,9 +1159,17 @@ window.openPlaceDetails = function (id) {
   if (!place) return;
   currentModalPlaceId = id;
 
-  document.getElementById("modalTitle").textContent = place.name;
-  document.getElementById("modalAddress").textContent = place.address;
-  document.getElementById("modalCategory").textContent = place.category;
+  const displayName =
+    currentLang === "en" && place.nameEn ? place.nameEn : place.name;
+  const displayAddress =
+    currentLang === "en" && place.addressEn ? place.addressEn : place.address;
+
+  document.getElementById("modalTitle").textContent = displayName;
+  document.getElementById("modalAddress").textContent = displayAddress;
+
+  document.getElementById("modalCategory").textContent = catLabel(
+    place.category,
+  );
 
   const ratingValue = document.getElementById("modalRating");
   const ratingRow = ratingValue.parentElement;
@@ -795,12 +1180,29 @@ window.openPlaceDetails = function (id) {
     ratingRow.style.display = "none";
   }
 
-  document.getElementById("modalClosedRooms").textContent = place.hasClosedRooms
-    ? "Есть"
-    : "Нет";
-  document.getElementById("modalPrayerSpace").textContent = place.hasPrayerSpace
-    ? "Есть"
-    : "Нет";
+  const prayerRelevant = [
+    "Мечети",
+    "Халяль еда",
+    "Супермаркеты",
+    "Beauty салоны",
+  ].includes(place.category);
+  const roomsEl = document.getElementById("modalClosedRooms");
+  const prayerEl = document.getElementById("modalPrayerSpace");
+  roomsEl.textContent = place.hasClosedRooms ? t("yes") : t("no");
+  prayerEl.textContent = place.hasPrayerSpace ? t("yes") : t("no");
+  roomsEl.parentElement.style.display =
+    prayerRelevant && typeof place.hasClosedRooms === "boolean"
+      ? "flex"
+      : "none";
+  prayerEl.parentElement.style.display =
+    prayerRelevant && typeof place.hasPrayerSpace === "boolean"
+      ? "flex"
+      : "none";
+
+  const q = encodeURIComponent(`${place.name}, ${place.address}, Москва`);
+  document.getElementById("modalLinks").innerHTML =
+    `<a class="modal-link-btn" href="https://yandex.ru/maps/?text=${q}" target="_blank" rel="noopener">${PIN_SMALL_SVG}${t("linkYandex")}</a>` +
+    `<a class="modal-link-btn" href="https://2gis.ru/moscow/search/${q}" target="_blank" rel="noopener">${PIN_SMALL_SVG}${t("link2gis")}</a>`;
   document.getElementById("modalFeatures").textContent = (
     place.features || []
   ).join(", ");
@@ -815,12 +1217,16 @@ function updateModalFavBtn() {
   const isFav = favorites.includes(currentModalPlaceId);
   if (isFav) {
     btn.classList.add("active");
-    btn.textContent = "Уже в избранном";
+    btn.innerHTML = t("inFav");
   } else {
     btn.classList.remove("active");
-    btn.textContent = "Добавить в избранное";
+    btn.innerHTML = t("addFav");
   }
 }
+
+window.toggleFavoriteFromModal = function () {
+  if (currentModalPlaceId) toggleFavorite(currentModalPlaceId);
+};
 
 window.closeModal = function (e) {
   if (
@@ -867,7 +1273,7 @@ window.enableNameEdit = function () {
   text.style.display = "none";
   container.querySelector(".edit-name-icon").style.display = "none";
   input.style.display = "block";
-  input.value = userData.name || "Гость";
+  input.value = userData.name || t("profileName");
   input.focus();
 };
 
@@ -909,12 +1315,12 @@ function updateProfileUI() {
         .toUpperCase();
     }
   } else {
-    nameText.textContent = "Гость";
+    nameText.textContent = t("profileName");
   }
 
   const statusText = document.getElementById("profileStatusText");
-  if (userData.visit === "first") statusText.textContent = "Путешественник";
-  else statusText.textContent = "Житель Москвы";
+  if (userData.visit === "first") statusText.textContent = t("statusTourist");
+  else statusText.textContent = t("statusLocal");
 
   document.getElementById("statFavCount").textContent = favorites.length;
 
@@ -922,10 +1328,10 @@ function updateProfileUI() {
   const daysLabel = document.getElementById("lblDaysCount");
   if (userData.visit === "frequent") {
     daysText.textContent = "∞";
-    daysLabel.textContent = "Вы здесь дома";
+    daysLabel.textContent = t("lblDaysCountLocal");
   } else {
     daysText.textContent = getChecklistDay() || "1";
-    daysLabel.textContent = "День в Москве";
+    daysLabel.textContent = t("lblDaysCount");
   }
 
   const savedAvatar = localStorage.getItem("muslim_avatar");
@@ -933,11 +1339,7 @@ function updateProfileUI() {
 }
 
 window.resetApp = function () {
-  if (
-    confirm(
-      "Хотите пройти анкету заново? Ваши настройки и прогресс будут сброшены.",
-    )
-  ) {
+  if (confirm(t("confirmReset"))) {
     localStorage.removeItem("muslim_app_user");
     localStorage.removeItem("muslim_favorites");
     localStorage.removeItem("muslim_avatar");
@@ -997,8 +1399,11 @@ async function updateLiveData() {
     });
   }
   if (nearestMosque) {
-    currentLiveData.mosqueDistance = minDistance.toFixed(1) + " км";
-    currentLiveData.mosqueName = nearestMosque.name;
+    currentLiveData.mosqueDistance = minDistance.toFixed(1) + " " + t("km");
+    currentLiveData.mosqueName =
+      currentLang === "en" && nearestMosque.nameEn
+        ? nearestMosque.nameEn
+        : nearestMosque.name;
   } else {
     currentLiveData.mosqueDistance = "—";
     currentLiveData.mosqueName = "—";
@@ -1015,17 +1420,22 @@ async function updateLiveData() {
       currentLiveData.temp = temp + "°";
 
       const code = weatherData.current_weather.weathercode;
-      if (code === 0) currentLiveData.weatherDesc = "ясно";
-      else if (code >= 1 && code <= 3) currentLiveData.weatherDesc = "облачно";
-      else if (code >= 51 && code <= 67) currentLiveData.weatherDesc = "дождь";
-      else if (code >= 71 && code <= 77) currentLiveData.weatherDesc = "снег";
-      else currentLiveData.weatherDesc = "облачно";
+      if (code === 0) currentLiveData.weatherDesc = t("weatherClear");
+      else if (code >= 1 && code <= 3)
+        currentLiveData.weatherDesc = t("weatherCloudy");
+      else if (code >= 51 && code <= 67)
+        currentLiveData.weatherDesc = t("weatherRain");
+      else if (code >= 71 && code <= 77)
+        currentLiveData.weatherDesc = t("weatherSnow");
+      else
+        currentLiveData.weatherDesc =
+          currentLang === "ru" ? "облачно" : "cloudy";
     } else {
       throw new Error("No data");
     }
   } catch (e) {
     currentLiveData.temp = "—";
-    currentLiveData.weatherDesc = "Ошибка";
+    currentLiveData.weatherDesc = t("error");
   }
 
   try {
@@ -1043,11 +1453,14 @@ async function updateLiveData() {
       const currentTime = now.getHours() * 60 + now.getMinutes();
 
       const prayerSchedule = [
-        { name: "Фаджр", time: timings.Fajr },
-        { name: "Зухр", time: timings.Dhuhr },
-        { name: "Аср", time: timings.Asr },
-        { name: "Магриб", time: timings.Maghrib },
-        { name: "Иша", time: timings.Isha },
+        { name: currentLang === "ru" ? "Фаджр" : "Fajr", time: timings.Fajr },
+        { name: currentLang === "ru" ? "Зухр" : "Dhuhr", time: timings.Dhuhr },
+        { name: currentLang === "ru" ? "Аср" : "Asr", time: timings.Asr },
+        {
+          name: currentLang === "ru" ? "Магриб" : "Maghrib",
+          time: timings.Maghrib,
+        },
+        { name: currentLang === "ru" ? "Иша" : "Isha", time: timings.Isha },
       ];
 
       let nextPrayer = prayerSchedule.find((p) => {
@@ -1064,7 +1477,7 @@ async function updateLiveData() {
     }
   } catch (e) {
     currentLiveData.prayerName = "—";
-    currentLiveData.prayerTime = "Ошибка";
+    currentLiveData.prayerTime = t("error");
   }
 
   updateLiveDataText();
@@ -1072,15 +1485,15 @@ async function updateLiveData() {
 
 function updateLiveDataText() {
   document.getElementById("livePrayerName").textContent =
-    currentLiveData.prayerName || "Загружаем...";
+    currentLiveData.prayerName || t("loading");
   document.getElementById("livePrayerTime").textContent =
     currentLiveData.prayerTime || "...";
   document.getElementById("liveTemp").textContent =
-    currentLiveData.temp || "Загружаем...";
+    currentLiveData.temp || t("loading");
   document.getElementById("liveWeatherDesc").textContent =
     currentLiveData.weatherDesc || "...";
   document.getElementById("liveMosqueDistance").textContent =
-    currentLiveData.mosqueDistance || "Загружаем...";
+    currentLiveData.mosqueDistance || t("loading");
   document.getElementById("liveMosqueName").textContent =
     currentLiveData.mosqueName || "...";
 }
@@ -1103,6 +1516,7 @@ function deg2rad(deg) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  applyLanguage();
   checkUserData();
   updateView();
   updateGenderVisibility();

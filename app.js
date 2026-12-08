@@ -88,8 +88,6 @@ const translations = {
     statusTourist: "Гость Москвы",
     statusLocal: "Житель Москвы",
     lblFavCount: "Сохранено мест",
-    lblDaysCount: "В Москве",
-    lblDaysCountLocal: "Вы здесь дома",
     lblLang: "Язык приложения",
     valLang: "Русский",
     lblReset: "Пройти анкету заново",
@@ -216,8 +214,6 @@ const translations = {
     statusTourist: "Visiting Moscow",
     statusLocal: "Moscow resident",
     lblFavCount: "Places saved",
-    lblDaysCount: "In Moscow",
-    lblDaysCountLocal: "Right at home",
     lblLang: "App language",
     valLang: "English",
     lblReset: "Update my answers",
@@ -420,12 +416,31 @@ function persistUser() {
 }
 
 function startChecklistClock() {
-  if (!userData.startDate) userData.startDate = Date.now();
+  if (!userData.startDate) {
+    userData.startDate = Date.now();
+    persistUser();
+  }
 }
 
 function getChecklistDay() {
   if (!userData.startDate) return null;
-  return Math.floor((Date.now() - userData.startDate) / 86400000) + 1;
+  const start = new Date(userData.startDate);
+  const now = new Date();
+  const startDate = new Date(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate(),
+  );
+  const currentDate = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+  );
+
+  const diffTime = Math.abs(currentDate - startDate);
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  return diffDays + 1;
 }
 
 window.selectOption = function (btn, type) {
@@ -1358,16 +1373,6 @@ function updateProfileUI() {
   else statusText.textContent = t("statusLocal");
 
   document.getElementById("statFavCount").textContent = favorites.length;
-
-  const daysText = document.getElementById("statDaysCount");
-  const daysLabel = document.getElementById("lblDaysCount");
-  if (userData.visit === "frequent") {
-    daysText.textContent = "∞";
-    daysLabel.textContent = t("lblDaysCountLocal");
-  } else {
-    daysText.textContent = getChecklistDay() || "1";
-    daysLabel.textContent = t("lblDaysCount");
-  }
 
   const savedAvatar = localStorage.getItem("muslim_avatar");
   if (savedAvatar) {

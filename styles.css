@@ -1320,6 +1320,7 @@ body {
     color: #8a99ae;
     flex-shrink: 0;
 }
+
 .profile-container {
     padding: 20px;
 }
@@ -1505,6 +1506,7 @@ body {
     background: #fef2f2;
     color: #ef4444;
 }
+
 .settings-value {
     font-size: 14px;
     color: #8a99ae;
@@ -1531,4 +1533,28 @@ body {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+}
+
+.app-credits {
+    margin-top: 24px;
+    padding: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8a99ae;
+    text-align: center;
+}
+
+.app-credits p {
+    margin: 0 0 4px 0;
+}
+
+.app-credits a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.app-credits a:hover {
+    color: #1a1a1a;
 }

@@ -1,311 +1,562 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Muslim Moscow — городской гид</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Muslim Moscow — городской гид</title>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="app">
-
-    <div class="onboarding-screen" id="onboardingScreen">
-      <button class="ob-skip" id="obSkip" onclick="finishOnboarding()">Пропустить</button>
-      <div class="ob-stack">
-
-        <div class="onboarding-step active" id="step-welcome">
-          <div class="ob-typing"><span></span><span></span><span></span></div>
-          <div class="ob-msg">
-            <strong id="obWelcomeTitle">Ассаляму алейкум</strong>
-            <span id="obWelcomeDesc">Это городской гид Muslim Moscow. Покажу, где рядом мечеть, халяльная еда и места для намаза.</span>
-          </div>
-          <div class="options-container">
-            <button class="option-btn" onclick="finishOnboarding()" id="btnSkipOb">Перейти в приложение</button>
-            <button class="option-btn" onclick="nextOnboardingStep('step-welcome', 'step-visit')" id="btnPersonalize">Настроить под себя</button>
-          </div>
-        </div>
-
-        <div class="onboarding-step" id="step-visit">
-          <div class="ob-typing"><span></span><span></span><span></span></div>
-          <div class="ob-msg">
-            <strong id="obVisitTitle">Вы впервые в Москве?</strong>
-          </div>
-          <div class="options-container">
-            <button class="option-btn" data-value="first" onclick="selectOption(this, 'visit')" id="btnFirstVisit">Да, я здесь впервые</button>
-            <button class="option-btn" data-value="frequent" onclick="selectOption(this, 'visit')" id="btnFrequentVisit">Нет, уже был(а) / живу здесь</button>
-          </div>
-        </div>
-
-        <div class="onboarding-step" id="step-gender">
-          <div class="ob-typing"><span></span><span></span><span></span></div>
-          <div class="ob-msg">
-            <strong id="obGenderTitle">Ваш пол</strong>
-            <span id="obGenderDesc">Это поможет нам настроить приложение под ваши потребности (например, скрыть женские салоны).</span>
-          </div>
-          <div class="options-container">
-            <button class="option-btn" data-value="male" onclick="selectOption(this, 'gender')" id="btnMale">Мужчина</button>
-            <button class="option-btn" data-value="female" onclick="selectOption(this, 'gender')" id="btnFemale">Женщина</button>
-          </div>
-        </div>
-
-        <div class="onboarding-step" id="step-tip">
-          <div class="ob-typing"><span></span><span></span><span></span></div>
-          <div class="ob-msg">
-            <strong id="obTipTitle">Вы в Москве впервые</strong>
-            <span id="obTipDesc">Поэтому на первые 22 дня у вас будет чеклист: он поможет освоиться и покажет, где рядом мечеть, халяль-кафе и супермаркет.</span>
-          </div>
-          <div class="options-container">
-            <button class="option-btn" onclick="showChecklistSpot()" id="btnTipWhere">Где он?</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <header class="app-header">
-      <div class="header">
-        <div class="logo">Muslim <span>Moscow</span></div>
-        <div class="profile" id="headerProfileBtn" onclick="switchTab('profile')">
-          <span id="headerAvatarText">Г</span>
-          <img id="headerAvatarImg" style="display: none;" src="" alt="Avatar">
-        </div>
-      </div>
-    </header>
-
-    <main class="app-content" id="appContent">
-
-      <section class="tab-content active" id="tab-home">
-        <div class="greeting">
-          <h1 id="greetTitle">Ассаляму алейкум</h1>
-          <p id="greetSubtitle">Персональный гид по городу</p>
-        </div>
-
-        <div class="search-container">
-          <div class="search">
-            <div class="search-icon"></div>
-            <input type="text" id="searchInput" placeholder="Поиск по названию или адресу..." autocomplete="off">
-          </div>
-          <div class="search-dropdown" id="searchDropdown"></div>
-        </div>
-
-        <div class="map-preview-container" onclick="switchTab('map')">
-          <div id="homeMap"></div>
-          <div class="map-overlay-label" id="openMapLabel">Открыть полную карту</div>
-        </div>
-
-        <div class="map-filters" id="homeFilters">
-          <div class="filter-btn active" data-filter="Все">Все</div>
-          <div class="filter-btn" data-filter="Мечети">Мечети</div>
-          <div class="filter-btn" data-filter="Халяль еда">Еда</div>
-          <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
-          <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
-          <div class="filter-btn" data-filter="Больницы">Больницы</div>
-          <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
-          <div class="filter-btn" data-filter="Посольства">Посольства</div>
-          <div class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</div>
-        </div>
-
-        <div class="daily-benefits">
-          <div class="benefit-item">
-            <div class="benefit-label" id="lblPrayer">Намаз</div>
-            <div class="benefit-value" id="livePrayerName">...</div>
-            <div class="benefit-sub" id="livePrayerTime">...</div>
-          </div>
-          <div class="benefit-item">
-            <div class="benefit-label" id="lblWeather">Погода</div>
-            <div class="benefit-value" id="liveTemp">...</div>
-            <div class="benefit-sub" id="liveWeatherDesc">...</div>
-          </div>
-          <div class="benefit-item">
-            <div class="benefit-label" id="lblMosque">Мечеть</div>
-            <div class="benefit-value" id="liveMosqueDistance">...</div>
-            <div class="benefit-sub" id="liveMosqueName">...</div>
-          </div>
-        </div>
-
-        <div class="section-title" id="recommendationsTitle">
-          <span id="recTitle">Рекомендуем</span>
-        </div>
-        <div class="places-list" id="placesList"></div>
-        <div class="hint" id="hintText">Нажмите на карточку, чтобы узнать подробности.</div>
-      </section>
-
-      <section class="tab-content" id="tab-map">
-        <div id="map"></div>
-        <div class="map-overlay-filters" id="mapOverlayFilters">
-          <div class="filter-btn active" data-filter="Все">Все</div>
-          <div class="filter-btn" data-filter="Мечети">Мечети</div>
-          <div class="filter-btn" data-filter="Халяль еда">Еда</div>
-          <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
-          <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
-          <div class="filter-btn" data-filter="Больницы">Больницы</div>
-          <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
-          <div class="filter-btn" data-filter="Посольства">Посольства</div>
-          <div class="filter-btn" data-filter="Beauty салоны" data-gender="female">Beauty</div>
-        </div>
-        <div class="map-bottom-card" id="mapBottomCard">
-          <button class="close-card" onclick="closeMapCard()">×</button>
-          <h4 id="mapCardTitle">Название</h4>
-          <p id="mapCardAddress">Адрес</p>
-          <button onclick="openPlaceFromMap()" id="mapCardBtn">Подробнее</button>
-        </div>
-      </section>
-
-      <section class="tab-content" id="tab-favorites">
-        <div class="section-title" style="padding-top: 20px;"><span id="favTitle">Ваши места</span> <span id="favSub">сохранено</span></div>
-        <div class="places-list" id="favoritesList"></div>
-      </section>
-
-      <section class="tab-content" id="tab-profile">
-        <div class="profile-container">
-          <div class="profile-header-card">
-            <div class="avatar-wrapper" onclick="document.getElementById('avatarInput').click()">
-              <div class="avatar-circle" id="avatarCircle">
-                <span id="avatarPlaceholder">Г</span>
-                <img id="avatarImage" style="display: none;" src="" alt="Profile">
-              </div>
-              <div class="edit-icon">✎</div>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="onboarding-screen" id="onboardingScreen">
+        <button class="ob-skip" id="obSkip" onclick="finishOnboarding()">
+          Пропустить
+        </button>
+        <div class="ob-stack">
+          <div class="onboarding-step active" id="step-welcome">
+            <div class="ob-typing"><span></span><span></span><span></span></div>
+            <div class="ob-msg">
+              <strong id="obWelcomeTitle">Ассаляму алейкум</strong>
+              <span id="obWelcomeDesc"
+                >Это городской гид Muslim Moscow. Покажу, где рядом мечеть,
+                халяльная еда и места для намаза.</span
+              >
             </div>
-            <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
-
-            <div class="profile-name-container" onclick="enableNameEdit()" id="nameContainer">
-              <div class="profile-name" id="profileNameText">Гость</div>
-              <div class="edit-name-icon">✎</div>
-              <input type="text" class="edit-name-input" id="profileNameInput" onblur="saveName()" onkeypress="handleNameEnter(event)">
-            </div>
-
-            <div class="profile-subtitle" id="profileStatusText">Путешественник</div>
-
-            <div class="profile-stats">
-              <div class="stat-item">
-                <div class="stat-value" id="statFavCount">0</div>
-                <div class="stat-label" id="lblFavCount">В избранном</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-value" id="statDaysCount">1</div>
-                <div class="stat-label" id="lblDaysCount">День в Москве</div>
-              </div>
+            <div class="options-container">
+              <button
+                class="option-btn"
+                onclick="finishOnboarding()"
+                id="btnSkipOb"
+              >
+                Перейти в приложение
+              </button>
+              <button
+                class="option-btn"
+                onclick="nextOnboardingStep('step-welcome', 'step-visit')"
+                id="btnPersonalize"
+              >
+                Настроить под себя
+              </button>
             </div>
           </div>
 
-          <div class="settings-list">
-            <div class="settings-item" onclick="toggleLanguage()">
-              <div class="settings-left">
-                <div class="settings-icon" style="font-family: sans-serif;">🌐︎</div>
-                <div class="settings-text" id="lblLang">Язык приложения</div>
-              </div>
-              <div class="settings-value" id="valLang">Русский</div>
+          <div class="onboarding-step" id="step-visit">
+            <div class="ob-typing"><span></span><span></span><span></span></div>
+            <div class="ob-msg">
+              <strong id="obVisitTitle">Вы впервые в Москве?</strong>
             </div>
-            <div class="settings-item" onclick="openChecklist('sos')">
-              <div class="settings-left">
-                <div class="settings-icon" style="font-family: sans-serif;">✆</div>
-                <div class="settings-text" id="lblUseful">Номера и приложения</div>
-              </div>
+            <div class="options-container">
+              <button
+                class="option-btn"
+                data-value="first"
+                onclick="selectOption(this, 'visit')"
+                id="btnFirstVisit"
+              >
+                Да, я здесь впервые
+              </button>
+              <button
+                class="option-btn"
+                data-value="frequent"
+                onclick="selectOption(this, 'visit')"
+                id="btnFrequentVisit"
+              >
+                Нет, уже был(а) / живу здесь
+              </button>
             </div>
-            <div class="settings-item danger" onclick="resetApp()">
-              <div class="settings-left">
-                <div class="settings-icon" style="font-family: sans-serif; font-size: 25px;">↺</div>
-                <div class="settings-text" id="lblReset">Пройти анкету заново</div>
-              </div>
+          </div>
+
+          <div class="onboarding-step" id="step-gender">
+            <div class="ob-typing"><span></span><span></span><span></span></div>
+            <div class="ob-msg">
+              <strong id="obGenderTitle">Ваш пол</strong>
+              <span id="obGenderDesc"
+                >Это поможет нам настроить приложение под ваши потребности
+                (например, скрыть женские салоны).</span
+              >
+            </div>
+            <div class="options-container">
+              <button
+                class="option-btn"
+                data-value="male"
+                onclick="selectOption(this, 'gender')"
+                id="btnMale"
+              >
+                Мужчина
+              </button>
+              <button
+                class="option-btn"
+                data-value="female"
+                onclick="selectOption(this, 'gender')"
+                id="btnFemale"
+              >
+                Женщина
+              </button>
+            </div>
+          </div>
+
+          <div class="onboarding-step" id="step-tip">
+            <div class="ob-typing"><span></span><span></span><span></span></div>
+            <div class="ob-msg">
+              <strong id="obTipTitle">Вы в Москве впервые</strong>
+              <span id="obTipDesc"
+                >Поэтому на первые 22 дня у вас будет чеклист: он поможет
+                освоиться и покажет, где рядом мечеть, халяль-кафе и
+                супермаркет.</span
+              >
+            </div>
+            <div class="options-container">
+              <button
+                class="option-btn"
+                onclick="showChecklistSpot()"
+                id="btnTipWhere"
+              >
+                Где он?
+              </button>
             </div>
           </div>
         </div>
-      </section>
-
-    </main>
-
-    <nav class="bottom-nav">
-      <div class="nav-item active" onclick="switchTab('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span id="navHome">Главная</span>
       </div>
-      <div class="nav-item" onclick="switchTab('map')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span id="navMap">Карта</span>
+
+      <header class="app-header">
+        <div class="header">
+          <div class="logo">Muslim <span>Moscow</span></div>
+          <div
+            class="profile"
+            id="headerProfileBtn"
+            onclick="switchTab('profile')"
+          >
+            <span id="headerAvatarText">Г</span>
+            <img
+              id="headerAvatarImg"
+              style="display: none"
+              src=""
+              alt="Avatar"
+            />
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content" id="appContent">
+        <section class="tab-content active" id="tab-home">
+          <div class="greeting">
+            <h1 id="greetTitle">Ассаляму алейкум</h1>
+            <p id="greetSubtitle">Персональный гид по городу</p>
+          </div>
+
+          <div class="search-container">
+            <div class="search">
+              <div class="search-icon"></div>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Поиск по названию или адресу..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+
+          <div class="map-preview-container" onclick="switchTab('map')">
+            <div id="homeMap"></div>
+            <div class="map-overlay-label" id="openMapLabel">
+              Открыть полную карту
+            </div>
+          </div>
+
+          <div class="map-filters" id="homeFilters">
+            <div class="filter-btn active" data-filter="Все">Все</div>
+            <div class="filter-btn" data-filter="Мечети">Мечети</div>
+            <div class="filter-btn" data-filter="Халяль еда">Еда</div>
+            <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
+            <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
+            <div class="filter-btn" data-filter="Больницы">Больницы</div>
+            <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
+            <div class="filter-btn" data-filter="Посольства">Посольства</div>
+            <div
+              class="filter-btn"
+              data-filter="Beauty салоны"
+              data-gender="female"
+            >
+              Beauty
+            </div>
+          </div>
+
+          <div class="daily-benefits">
+            <div class="benefit-item">
+              <div class="benefit-label" id="lblPrayer">Намаз</div>
+              <div class="benefit-value" id="livePrayerName">...</div>
+              <div class="benefit-sub" id="livePrayerTime">...</div>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-label" id="lblWeather">Погода</div>
+              <div class="benefit-value" id="liveTemp">...</div>
+              <div class="benefit-sub" id="liveWeatherDesc">...</div>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-label" id="lblMosque">Мечеть</div>
+              <div class="benefit-value" id="liveMosqueDistance">...</div>
+              <div class="benefit-sub" id="liveMosqueName">...</div>
+            </div>
+          </div>
+
+          <div class="section-title" id="recommendationsTitle">
+            <span id="recTitle">Рекомендуем</span>
+          </div>
+          <div class="places-list" id="placesList"></div>
+          <div class="hint" id="hintText">
+            Нажмите на карточку, чтобы узнать подробности.
+          </div>
+        </section>
+
+        <section class="tab-content" id="tab-map">
+          <div id="map"></div>
+          <div class="map-overlay-filters" id="mapOverlayFilters">
+            <div class="filter-btn active" data-filter="Все">Все</div>
+            <div class="filter-btn" data-filter="Мечети">Мечети</div>
+            <div class="filter-btn" data-filter="Халяль еда">Еда</div>
+            <div class="filter-btn" data-filter="Супермаркеты">Магазины</div>
+            <div class="filter-btn" data-filter="Аптеки">Аптеки</div>
+            <div class="filter-btn" data-filter="Больницы">Больницы</div>
+            <div class="filter-btn" data-filter="МФЦ">МФЦ</div>
+            <div class="filter-btn" data-filter="Посольства">Посольства</div>
+            <div
+              class="filter-btn"
+              data-filter="Beauty салоны"
+              data-gender="female"
+            >
+              Beauty
+            </div>
+          </div>
+          <div class="map-bottom-card" id="mapBottomCard">
+            <button class="close-card" onclick="closeMapCard()">×</button>
+            <h4 id="mapCardTitle">Название</h4>
+            <p id="mapCardAddress">Адрес</p>
+            <button onclick="openPlaceFromMap()" id="mapCardBtn">
+              Подробнее
+            </button>
+          </div>
+        </section>
+
+        <section class="tab-content" id="tab-favorites">
+          <div class="section-title" style="padding-top: 20px">
+            <span id="favTitle">Ваши места</span>
+            <span id="favSub">сохранено</span>
+          </div>
+          <div class="places-list" id="favoritesList"></div>
+        </section>
+
+        <section class="tab-content" id="tab-profile">
+          <div class="profile-container">
+            <div class="profile-header-card">
+              <div
+                class="avatar-wrapper"
+                onclick="document.getElementById('avatarInput').click()"
+              >
+                <div class="avatar-circle" id="avatarCircle">
+                  <span id="avatarPlaceholder">Г</span>
+                  <img
+                    id="avatarImage"
+                    style="display: none"
+                    src=""
+                    alt="Profile"
+                  />
+                </div>
+                <div class="edit-icon">✎</div>
+              </div>
+              <input
+                type="file"
+                id="avatarInput"
+                accept="image/*"
+                style="display: none"
+                onchange="handleAvatarUpload(event)"
+              />
+
+              <div
+                class="profile-name-container"
+                onclick="enableNameEdit()"
+                id="nameContainer"
+              >
+                <div class="profile-name" id="profileNameText">Гость</div>
+                <div class="edit-name-icon">✎</div>
+                <input
+                  type="text"
+                  class="edit-name-input"
+                  id="profileNameInput"
+                  onblur="saveName()"
+                  onkeypress="handleNameEnter(event)"
+                />
+              </div>
+
+              <div class="profile-subtitle" id="profileStatusText">
+                Путешественник
+              </div>
+
+              <div class="profile-stats">
+                <div class="stat-item">
+                  <div class="stat-value" id="statFavCount">0</div>
+                  <div class="stat-label" id="lblFavCount">В избранном</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="statDaysCount">1</div>
+                  <div class="stat-label" id="lblDaysCount">День в Москве</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-list">
+              <div class="settings-item" onclick="toggleLanguage()">
+                <div class="settings-left">
+                  <div class="settings-icon" style="font-family: sans-serif">
+                    🌐︎
+                  </div>
+                  <div class="settings-text" id="lblLang">Язык приложения</div>
+                </div>
+                <div class="settings-value" id="valLang">Русский</div>
+              </div>
+              <div class="settings-item" onclick="openChecklist('sos')">
+                <div class="settings-left">
+                  <div class="settings-icon" style="font-family: sans-serif">
+                    ✆
+                  </div>
+                  <div class="settings-text" id="lblUseful">
+                    Номера и приложения
+                  </div>
+                </div>
+              </div>
+              <div class="settings-item danger" onclick="resetApp()">
+                <div class="settings-left">
+                  <div
+                    class="settings-icon"
+                    style="font-family: sans-serif; font-size: 25px"
+                  >
+                    ↺
+                  </div>
+                  <div class="settings-text" id="lblReset">
+                    Пройти анкету заново
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-credits">
+              <p id="creditsAbout">
+                О проекте:
+                <a
+                  href="https://www.mariannasumina.com/muslim-moscow.html"
+                  target="_blank"
+                  rel="noopener"
+                  >UX-исследование и дизайн кейса</a
+                >
+              </p>
+              <p id="creditsAuthor">
+                Создатель:
+                <a
+                  href="https://www.mariannasumina.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Марианна Сумина (Marianna Sumina)</a
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home')">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span id="navHome">Главная</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('map')">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          <span id="navMap">Карта</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('favorites')">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+            />
+          </svg>
+          <span id="navFav">Избранное</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile')">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="navProf">Профиль</span>
+        </div>
+      </nav>
+
+      <div class="modal-overlay" id="placeModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <div class="modal-close" onclick="closeModal()">×</div>
+          <div class="modal-title" id="modalTitle">Название</div>
+          <div class="modal-address" id="modalAddress">Адрес</div>
+
+          <div class="modal-detail-row">
+            <div class="modal-detail-label" id="lblModalCategory">
+              Категория
+            </div>
+            <div class="modal-detail-value" id="modalCategory">Категория</div>
+          </div>
+          <div class="modal-detail-row">
+            <div class="modal-detail-label" id="lblModalRating">Рейтинг</div>
+            <div class="modal-detail-value" id="modalRating">4.8</div>
+          </div>
+          <div class="modal-detail-row">
+            <div class="modal-detail-label" id="lblModalRooms">
+              Закрытые комнаты
+            </div>
+            <div class="modal-detail-value" id="modalClosedRooms">Да</div>
+          </div>
+          <div class="modal-detail-row">
+            <div class="modal-detail-label" id="lblModalPrayer">
+              Место для намаза
+            </div>
+            <div class="modal-detail-value" id="modalPrayerSpace">Да</div>
+          </div>
+          <div class="modal-detail-row">
+            <div class="modal-detail-label" id="lblModalFeatures">
+              Особенности
+            </div>
+            <div class="modal-detail-value" id="modalFeatures">...</div>
+          </div>
+
+          <div class="modal-links" id="modalLinks"></div>
+
+          <button
+            class="modal-fav-btn"
+            id="modalFavBtn"
+            onclick="toggleFavoriteFromModal()"
+          >
+            Добавить в избранное
+          </button>
+        </div>
       </div>
-      <div class="nav-item" onclick="switchTab('favorites')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        <span id="navFav">Избранное</span>
-      </div>
-      <div class="nav-item" onclick="switchTab('profile')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span id="navProf">Профиль</span>
-      </div>
-    </nav>
 
-    <div class="modal-overlay" id="placeModal" onclick="closeModal(event)">
-      <div class="modal-content" onclick="event.stopPropagation()">
-        <div class="modal-close" onclick="closeModal()">×</div>
-        <div class="modal-title" id="modalTitle">Название</div>
-        <div class="modal-address" id="modalAddress">Адрес</div>
-
-        <div class="modal-detail-row">
-          <div class="modal-detail-label" id="lblModalCategory">Категория</div>
-          <div class="modal-detail-value" id="modalCategory">Категория</div>
+      <div class="fab-wrap hidden" id="checklistFab">
+        <div class="fab-tip" id="fabTip">
+          Нажмите сюда, чтобы открыть чеклист
         </div>
-        <div class="modal-detail-row">
-          <div class="modal-detail-label" id="lblModalRating">Рейтинг</div>
-          <div class="modal-detail-value" id="modalRating">4.8</div>
-        </div>
-        <div class="modal-detail-row">
-          <div class="modal-detail-label" id="lblModalRooms">Закрытые комнаты</div>
-          <div class="modal-detail-value" id="modalClosedRooms">Да</div>
-        </div>
-        <div class="modal-detail-row">
-          <div class="modal-detail-label" id="lblModalPrayer">Место для намаза</div>
-          <div class="modal-detail-value" id="modalPrayerSpace">Да</div>
-        </div>
-        <div class="modal-detail-row">
-          <div class="modal-detail-label" id="lblModalFeatures">Особенности</div>
-          <div class="modal-detail-value" id="modalFeatures">...</div>
-        </div>
-
-        <div class="modal-links" id="modalLinks"></div>
-
-        <button class="modal-fav-btn" id="modalFavBtn" onclick="toggleFavoriteFromModal()">
-          Добавить в избранное
+        <button class="fab-btn" onclick="openChecklist()">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 11l3 3L22 4"></path>
+            <path
+              d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+            ></path>
+          </svg>
+          <span class="fab-text"
+            ><b id="fabTitle">Чеклист</b
+            ><small id="fabDay">День 1 из 22</small></span
+          >
         </button>
       </div>
-    </div>
 
-    <div class="fab-wrap hidden" id="checklistFab">
-      <div class="fab-tip" id="fabTip">Нажмите сюда, чтобы открыть чеклист</div>
-      <button class="fab-btn" onclick="openChecklist()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-        <span class="fab-text"><b id="fabTitle">Чеклист</b><small id="fabDay">День 1 из 22</small></span>
-      </button>
-    </div>
+      <div class="modal-overlay" id="checklistModal" onclick="closeChecklist()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <div class="modal-close" onclick="closeChecklist()">×</div>
+          <div class="modal-title" id="clTitle">Чеклист на первые дни</div>
+          <div
+            class="modal-address"
+            id="clSub"
+            style="margin-bottom: 16px"
+          ></div>
 
-    <div class="modal-overlay" id="checklistModal" onclick="closeChecklist()">
-      <div class="modal-content" onclick="event.stopPropagation()">
-        <div class="modal-close" onclick="closeChecklist()">×</div>
-        <div class="modal-title" id="clTitle">Чеклист на первые дни</div>
-        <div class="modal-address" id="clSub" style="margin-bottom: 16px;"></div>
+          <div class="cl-tabs">
+            <button
+              class="cl-tab active"
+              data-tab="nearby"
+              onclick="setChecklistTab('nearby')"
+              id="clTabNearby"
+            >
+              Рядом
+            </button>
+            <button
+              class="cl-tab"
+              data-tab="sos"
+              onclick="setChecklistTab('sos')"
+              id="clTabSos"
+            >
+              Номера
+            </button>
+            <button
+              class="cl-tab"
+              data-tab="apps"
+              onclick="setChecklistTab('apps')"
+              id="clTabApps"
+            >
+              Приложения
+            </button>
+          </div>
 
-        <div class="cl-tabs">
-          <button class="cl-tab active" data-tab="nearby" onclick="setChecklistTab('nearby')" id="clTabNearby">Рядом</button>
-          <button class="cl-tab" data-tab="sos" onclick="setChecklistTab('sos')" id="clTabSos">Номера</button>
-          <button class="cl-tab" data-tab="apps" onclick="setChecklistTab('apps')" id="clTabApps">Приложения</button>
+          <div class="cl-pane" id="clPaneNearby">
+            <div class="cl-progress"><div class="cl-bar" id="clBar"></div></div>
+            <div class="cl-progress-label" id="clProgressLabel"></div>
+            <div id="clList"></div>
+            <div class="cl-hint" id="clHint"></div>
+          </div>
+          <div class="cl-pane" id="clPaneSos" style="display: none"></div>
+          <div class="cl-pane" id="clPaneApps" style="display: none"></div>
         </div>
-
-        <div class="cl-pane" id="clPaneNearby">
-          <div class="cl-progress"><div class="cl-bar" id="clBar"></div></div>
-          <div class="cl-progress-label" id="clProgressLabel"></div>
-          <div id="clList"></div>
-          <div class="cl-hint" id="clHint"></div>
-        </div>
-        <div class="cl-pane" id="clPaneSos" style="display:none"></div>
-        <div class="cl-pane" id="clPaneApps" style="display:none"></div>
       </div>
     </div>
 
-  </div>
-
-  <script src="places.js"></script>
-  <script src="app.js"></script>
-</body>
+    <script src="places.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

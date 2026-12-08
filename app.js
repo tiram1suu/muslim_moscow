@@ -338,6 +338,15 @@ function applyLanguage() {
   document.getElementById("lblReset").textContent = t("lblReset");
   updateProfileUI();
 
+  const creditsAbout = document.getElementById("creditsAbout");
+  const creditsAuthor = document.getElementById("creditsAuthor");
+  if (creditsAbout) {
+    creditsAbout.innerHTML = `${t("creditsAbout")}<a href="https://www.mariannasumina.com/muslim-moscow.html" target="_blank" rel="noopener">${t("creditsLink")}</a>`;
+  }
+  if (creditsAuthor) {
+    creditsAuthor.innerHTML = `${t("creditsAuthor")}<a href="https://www.mariannasumina.com/" target="_blank" rel="noopener">${t("creditsAuthorName")}</a>`;
+  }
+
   document.getElementById("navHome").textContent = t("navHome");
   document.getElementById("navMap").textContent = t("navMap");
   document.getElementById("navFav").textContent = t("navFav");

@@ -538,6 +538,7 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Карты",
     url: "https://yandex.ru/maps",
+    icon: "imgs/yandex_maps.jpeg",
     ru: "Карты и навигация",
     en: "Maps and navigation",
   },
@@ -545,6 +546,7 @@ const USEFUL_APPS = [
     letter: "2",
     name: "2ГИС",
     url: "https://2gis.ru/moscow",
+    icon: "imgs/2gis.png",
     ru: "Карта города, места и маршруты",
     en: "City map, places and routes",
   },
@@ -552,6 +554,7 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Go",
     url: "https://go.yandex/",
+    icon: "imgs/yandex_go.png",
     ru: "Такси и поездки",
     en: "Taxi and rides",
   },
@@ -559,6 +562,7 @@ const USEFUL_APPS = [
     letter: "М",
     name: "Метро Москвы",
     url: "https://www.mosmetro.ru",
+    icon: "imgs/mosmetro.png",
     ru: "Схема метро и маршруты",
     en: "Metro map and routes",
   },
@@ -566,6 +570,7 @@ const USEFUL_APPS = [
     letter: "D",
     name: "Delivery Club",
     url: "https://www.delivery-club.ru",
+    icon: "imgs/delivery_club.png",
     ru: "Доставка еды и продуктов",
     en: "Food and grocery delivery",
   },
@@ -573,6 +578,7 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Еда",
     url: "https://eda.yandex.ru",
+    icon: "imgs/yandex_eda.png",
     ru: "Доставка из ресторанов",
     en: "Restaurant delivery",
   },
@@ -580,6 +586,7 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Лавка",
     url: "https://lavka.yandex.ru",
+    icon: "imgs/yandex_lavka.jpeg",
     ru: "Продукты за несколько минут",
     en: "Groceries in minutes",
   },
@@ -587,6 +594,7 @@ const USEFUL_APPS = [
     letter: "Г",
     name: "Госуслуги",
     url: "https://www.gosuslugi.ru",
+    icon: "imgs/gosuslugi.png",
     ru: "Документы и государственные услуги",
     en: "Documents and government services",
   },
@@ -594,6 +602,7 @@ const USEFUL_APPS = [
     letter: "M",
     name: "Mos.ru",
     url: "https://www.mos.ru",
+    icon: "imgs/mosru.png",
     ru: "Городские услуги Москвы",
     en: "Moscow city services",
   },
@@ -601,6 +610,7 @@ const USEFUL_APPS = [
     letter: "Я",
     name: "Яндекс Переводчик",
     url: "https://translate.yandex.ru",
+    icon: "imgs/yandex_perevodchick.png",
     ru: "Перевод текста и фото",
     en: "Text and photo translation",
   },
@@ -610,6 +620,8 @@ const PIN_SMALL_SVG =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';
 const PHONE_SVG =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>';
+const DEFAULT_AVATAR_SVG_HEADER =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #0d3b2e; margin-top: 2px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
 
 function nearestPlace(cat) {
   if (typeof placesData === "undefined") return null;
@@ -721,7 +733,10 @@ function renderChecklist() {
     (
       app,
     ) => `<a class="app-row" href="${app.url}" target="_blank" rel="noopener">
-      <div class="app-tile">${app.letter}</div>
+      <div class="app-tile ${app.icon ? "has-icon" : ""}">
+        <span>${app.letter}</span>
+        ${app.icon ? `<img src="${app.icon}" alt="${app.name}" onerror="this.parentElement.classList.remove('has-icon'); this.remove();">` : ""}
+      </div>
       <div>
         <div class="app-name">${app.name}</div>
         <div class="app-desc">${app[currentLang] || app.ru}</div>
@@ -1262,16 +1277,37 @@ window.handleAvatarUpload = function (event) {
 
 function applyAvatar(base64Image) {
   const avatarImg = document.getElementById("avatarImage");
-  const avatarPlaceholder = document.getElementById("avatarPlaceholder");
+  const avatarDefaultIcon = document.getElementById("avatarDefaultIcon");
   avatarImg.src = base64Image;
   avatarImg.style.display = "block";
-  avatarPlaceholder.style.display = "none";
+  if (avatarDefaultIcon) avatarDefaultIcon.style.display = "none";
 
   const headerImg = document.getElementById("headerAvatarImg");
   const headerText = document.getElementById("headerAvatarText");
   headerImg.src = base64Image;
   headerImg.style.display = "block";
   headerText.style.display = "none";
+}
+
+function resetAvatarToDefault() {
+  const avatarImg = document.getElementById("avatarImage");
+  const avatarDefaultIcon = document.getElementById("avatarDefaultIcon");
+  if (avatarImg) {
+    avatarImg.style.display = "none";
+    avatarImg.src = "";
+  }
+  if (avatarDefaultIcon) avatarDefaultIcon.style.display = "block";
+
+  const headerImg = document.getElementById("headerAvatarImg");
+  const headerText = document.getElementById("headerAvatarText");
+  if (headerImg) {
+    headerImg.style.display = "none";
+    headerImg.src = "";
+  }
+  if (headerText) {
+    headerText.style.display = "flex";
+    headerText.innerHTML = DEFAULT_AVATAR_SVG_HEADER;
+  }
 }
 
 window.enableNameEdit = function () {
@@ -1296,11 +1332,6 @@ window.saveName = function () {
     userData.name = newName;
     localStorage.setItem("muslim_app_user", JSON.stringify(userData));
     text.textContent = newName;
-    if (!localStorage.getItem("muslim_avatar")) {
-      document.getElementById("headerAvatarText").textContent = newName
-        .charAt(0)
-        .toUpperCase();
-    }
   }
 
   input.style.display = "none";
@@ -1318,11 +1349,6 @@ function updateProfileUI() {
   const nameText = document.getElementById("profileNameText");
   if (userData.name) {
     nameText.textContent = userData.name;
-    if (!localStorage.getItem("muslim_avatar")) {
-      document.getElementById("headerAvatarText").textContent = userData.name
-        .charAt(0)
-        .toUpperCase();
-    }
   } else {
     nameText.textContent = t("profileName");
   }
@@ -1344,7 +1370,11 @@ function updateProfileUI() {
   }
 
   const savedAvatar = localStorage.getItem("muslim_avatar");
-  if (savedAvatar) applyAvatar(savedAvatar);
+  if (savedAvatar) {
+    applyAvatar(savedAvatar);
+  } else {
+    resetAvatarToDefault();
+  }
 }
 
 window.resetApp = function () {
